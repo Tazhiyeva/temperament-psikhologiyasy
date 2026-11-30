@@ -1,0 +1,1539 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="«Темперамент» — жалпы психология курсының қазақша интерактив білім базасы">
+<title>Темперамент</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+/* «Темперамент» білім базасы. Layout: зертханалық анықтамалық — сол жақта тараулар индексі, ортада ~68ch оқу бағаны, суреттер мен схемалар кеңірек шығады; жоғарғы жиекте көрінетін спектр — оқу прогресі. */
+:root{
+  --paper:#F3F5F8; --sheet:#FFFFFF; --ink:#17202A; --ink-2:#4D5A67; --ink-3:#7A8694;
+  --rule:#D8DEE5; --accent:#A84A12; --accent-ink:#FFFFFF; --tint:#FAEBDF;
+  --signal:#1D5E8C; --signal-tint:#E4EEF6; --ok:#1F7A4C; --ok-tint:#E3F3EA; --bad:#B3261E; --bad-tint:#FBE7E5;
+  --plate:#FFFFFF; --plate-ink:#1A1A1A; --plate-rule:#C9CFD6;
+  --shadow:0 1px 2px rgba(20,30,45,.06),0 8px 24px rgba(20,30,45,.06);
+  --f-display:"Montserrat","Arial",system-ui,sans-serif;
+  --f-body:"Literata","PT Serif",Georgia,"Times New Roman",serif;
+  --f-ui:"IBM Plex Sans","PT Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --spectrum:linear-gradient(90deg,#C0392B 0%,#D9822B 33%,#3E8E5E 66%,#2F5D8C 100%);
+  --rail:290px; --measure:68ch;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0D1217; --sheet:#141B22; --ink:#E3E8ED; --ink-2:#A1ADB9; --ink-3:#77838F;
+  --rule:#26303A; --accent:#F2A46B; --accent-ink:#2A1206; --tint:#36210F;
+  --signal:#7DB8E8; --signal-tint:#152636; --ok:#5FD39B; --ok-tint:#14301F; --bad:#FF8A80; --bad-tint:#3A1A18;
+  --plate:#F4F4F2; --plate-ink:#161616; --plate-rule:#9aa3ad;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0D1217; --sheet:#141B22; --ink:#E3E8ED; --ink-2:#A1ADB9; --ink-3:#77838F;
+  --rule:#26303A; --accent:#F2A46B; --accent-ink:#2A1206; --tint:#36210F;
+  --signal:#7DB8E8; --signal-tint:#152636; --ok:#5FD39B; --ok-tint:#14301F; --bad:#FF8A80; --bad-tint:#3A1A18;
+  --plate:#F4F4F2; --plate-ink:#161616; --plate-rule:#9aa3ad;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--top-h,64px) + 12px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.68 var(--f-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+button{font:inherit;color:inherit}
+img{max-width:100%;height:auto}
+
+/* ——— top bar ——— */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.topbar-in{display:flex;align-items:center;gap:var(--s3);padding:10px var(--s4);min-height:56px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand b{font:600 15px/1.1 var(--f-display);letter-spacing:.01em;white-space:nowrap}
+.brand span{font:400 12px/1.2 var(--f-mono);color:var(--ink-3);white-space:nowrap}
+.spectrum-bar{height:3px;background:var(--rule);position:relative;overflow:hidden}
+.spectrum-bar i{position:absolute;inset:0;background:var(--spectrum);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .2s}
+.menu-btn{display:none;border:1px solid var(--rule);background:var(--sheet);border-radius:8px;padding:6px 10px;font:500 13px var(--f-ui);cursor:pointer}
+.search{margin-left:auto;position:relative;flex:0 1 340px;min-width:0}
+.search input{width:100%;font:400 14px var(--f-ui);padding:8px 12px 8px 32px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--ink-3);fill:none;stroke-width:2}
+.search-res{position:absolute;right:0;top:calc(100% + 6px);width:min(460px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);padding:6px;font:400 14px/1.45 var(--f-ui)}
+.search-res a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+.search-res a:hover,.search-res a.on{background:var(--tint)}
+.search-res small{display:block;color:var(--ink-3);font:400 12px var(--f-mono)}
+.search-res mark{background:var(--signal-tint);color:inherit;padding:0 1px;border-radius:2px}
+.search-res .empty{padding:10px;color:var(--ink-2)}
+.theme-btn{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.theme-btn svg{width:16px;height:16px;stroke:var(--ink-2);fill:none;stroke-width:1.8}
+
+/* ——— frame ——— */
+.frame{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);max-width:1440px;margin:0 auto}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--top-h,64px));align-self:start;height:calc(100vh - var(--top-h,64px));overflow:auto;padding:var(--s5) var(--s4) var(--s7);border-right:1px solid var(--rule);font:400 14px/1.35 var(--f-ui)}
+.rail h2{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:var(--s5) 0 var(--s2) 8px}
+.rail h2:first-child{margin-top:0}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rail a{display:grid;grid-template-columns:28px 1fr 8px;gap:6px;align-items:baseline;padding:7px 8px;border-radius:8px;color:var(--ink-2);text-decoration:none}
+.rail a:hover{background:var(--sheet);color:var(--ink)}
+.rail a .n{font:500 12px var(--f-mono);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rail a .seen{width:6px;height:6px;border-radius:50%;align-self:center;background:transparent}
+.rail a.seen .seen{background:var(--ok)}
+.rail a[aria-current="page"]{background:var(--tint);color:var(--ink);font-weight:500}
+.rail a[aria-current="page"] .n{color:var(--accent)}
+main{min-width:0;padding-block:var(--s6) var(--s8);padding-inline:clamp(16px,5vw,64px)}
+.ch{max-width:calc(var(--measure) + 260px);margin:0 auto}
+.ch>*{max-width:var(--measure)}
+.ch>.wide,.ch>figure,.ch>.schema,.ch>.demo,.ch>.tbl,.ch>.cards,.ch>.recap,.ch>.pager{max-width:none}
+
+/* ——— chapter head ——— */
+.ch-head{max-width:none!important;padding-bottom:var(--s5);margin-bottom:var(--s5);border-bottom:1px solid var(--rule)}
+.ch-kicker{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 var(--s4)}
+.ch-head h2{font:600 clamp(28px,4.2vw,46px)/1.12 var(--f-display);letter-spacing:-.01em;margin:0 0 var(--s4);text-wrap:balance;max-width:24ch}
+.ch-head .num{display:block;font:500 13px/1 var(--f-mono);color:var(--ink-3);margin-bottom:10px;letter-spacing:.06em}
+.lede{font:400 20px/1.55 var(--f-body);color:var(--ink-2);margin:0 0 var(--s4);max-width:var(--measure)}
+.srcs{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.srcs li{font:500 12px/1 var(--f-ui);padding:6px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink-2)}
+.srcs li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:6px;vertical-align:1px;background:var(--src,var(--ink-3))}
+[data-src="krysko"]{--src:#7c4dcc}[data-src="maklakov"]{--src:#2a7de1}[data-src="nemov"]{--src:#14a07a}[data-src="openstax"]{--src:#e0841a}
+
+.toc-local{margin:0 0 var(--s6);padding:var(--s4);border:1px solid var(--rule);border-radius:12px;background:var(--sheet);font:400 14px/1.45 var(--f-ui)}
+.toc-local:empty{display:none}
+.toc-local p{margin:0 0 8px;font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.toc-local ol{margin:0;padding-left:20px;columns:2 260px;column-gap:28px}
+.toc-local li{break-inside:avoid;margin:0 0 4px}
+.toc-local a{color:var(--ink-2);text-decoration:none}.toc-local a:hover{color:var(--accent);text-decoration:underline}
+
+/* ——— running text ——— */
+.ch h3{font:600 23px/1.25 var(--f-display);letter-spacing:-.005em;margin:var(--s7) 0 var(--s3);text-wrap:balance}
+.ch h4{font:600 18px/1.35 var(--f-ui);margin:var(--s5) 0 var(--s2)}
+.ch p{margin:0 0 var(--s4)}
+.ch ul,.ch ol{margin:0 0 var(--s4);padding-left:1.4em}
+.ch li{margin:0 0 6px}
+.ch li::marker{color:var(--ink-3)}
+dfn{font-style:normal;font-weight:600;color:var(--ink);background:linear-gradient(transparent 62%,var(--tint) 62%)}
+.orig{display:inline-block;font:400 12.5px/1.3 var(--f-mono);color:var(--ink-3);margin-left:6px;white-space:normal}
+.orig::before{content:"[";}.orig::after{content:"]"}
+.ch strong,.ch b{font-weight:600}
+.ch em{font-style:italic}
+blockquote{margin:var(--s5) 0;padding:0 0 0 var(--s4);border-left:2px solid var(--rule);color:var(--ink-2);font-style:italic}
+.formula{font:500 19px/1.4 var(--f-mono);text-align:center;padding:var(--s4);margin:var(--s4) 0!important;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;letter-spacing:.02em}
+.def{margin:var(--s5) 0;padding:var(--s4) var(--s5);background:var(--sheet);border:1px solid var(--rule);border-radius:12px}
+.def .def-term{font:600 15px/1.2 var(--f-display);color:var(--accent);margin:0 0 6px}
+.def p:last-child{margin:0}
+.steps{counter-reset:st;list-style:none;padding:0!important}
+.steps>li{counter-increment:st;position:relative;padding-left:42px;margin-bottom:12px}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--f-mono);background:var(--tint);color:var(--accent)}
+
+/* notes */
+.note{margin:var(--s5) 0;padding:var(--s4) var(--s5);border-radius:12px;background:var(--sheet);border:1px solid var(--rule);font-size:16px}
+.note p:last-child{margin-bottom:0}
+.note-h{font:500 11.5px/1 var(--f-mono)!important;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px!important;display:flex;align-items:center;gap:8px}
+.note-h::before{content:"";width:16px;height:16px;flex:0 0 auto;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.note.prof{background:var(--tint);border-color:transparent}
+.note.prof .note-h{color:var(--accent);--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z'/%3E%3C/svg%3E")}
+.note.diff{background:var(--signal-tint);border-color:transparent}
+.note.diff .note-h{color:var(--signal);--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4h4v2H8v12h3v2H7V4zm6 0h4v16h-4v-2h3V6h-3V4z'/%3E%3C/svg%3E")}
+.note.try{border-style:dashed}
+.note.try .note-h{color:var(--ok);--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 2h6v2h-1v5.3l5.6 9.6A2 2 0 0 1 17.9 22H6.1a2 2 0 0 1-1.7-3.1L10 9.3V4H9V2zm3 9.7L8.3 18h7.4L12 11.7z'/%3E%3C/svg%3E")}
+.person{margin:var(--s5) 0;padding:var(--s4) var(--s5);border-left:3px solid var(--ink);background:var(--sheet);border-radius:0 12px 12px 0;font-size:15.5px}
+.person-name{font:600 16px/1.3 var(--f-ui)!important;margin:0 0 6px!important}
+.person-name span{font:400 13px var(--f-mono);color:var(--ink-3);margin-left:6px}
+.person p:last-child{margin:0}
+
+/* figures */
+figure.fig{margin:var(--s6) 0;display:grid;gap:10px}
+figure.fig>img,.doors,.anno{background:var(--plate);border-radius:12px;padding:var(--s3);border:1px solid var(--rule)}
+figure.fig>img{display:block;margin:0 auto;width:auto;max-height:560px;object-fit:contain}
+figcaption{font:400 14px/1.5 var(--f-ui);color:var(--ink-2);max-width:var(--measure)}
+figcaption b{color:var(--ink);font-weight:600}
+.credit{display:block;font:400 12px/1.4 var(--f-mono);color:var(--ink-3);margin-top:4px}
+.doors{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,3vw,28px);flex-wrap:wrap}
+.doors img{height:clamp(120px,22vw,200px);width:auto;mix-blend-mode:multiply}
+
+/* annotated image */
+.anno{position:relative;container-type:inline-size}
+.anno-stage{position:relative;max-width:var(--aw,100%);margin:0 auto}
+.anno-stage img{display:block;width:100%;height:auto}
+.anno-lbl{position:absolute;display:flex;align-items:center;justify-content:var(--j,flex-start);padding:0 2px;background:var(--plate);color:var(--plate-ink);border:0;border-radius:3px;font:500 clamp(8.5px,2.05cqw,14px)/1.05 var(--f-ui);cursor:pointer;white-space:nowrap;box-shadow:0 0 0 1px transparent}
+.anno-lbl:hover,.anno-lbl.on{background:var(--accent);color:var(--accent-ink)}
+.anno-lbl.nobtn{cursor:default}.anno-lbl.nobtn:hover{background:var(--plate);color:var(--plate-ink)}
+.anno-info{margin-top:10px;font:400 14.5px/1.5 var(--f-ui);color:var(--plate-ink);min-height:2.6em;border-top:1px solid var(--plate-rule);padding-top:10px}
+.anno-info b{font-weight:600}
+.anno-info .hint{color:#5d6670}
+
+/* tables */
+.tbl{overflow-x:auto;margin:var(--s5) 0;border:1px solid var(--rule);border-radius:12px;background:var(--sheet)}
+.tbl table{border-collapse:collapse;width:100%;font:400 14.5px/1.45 var(--f-ui);font-variant-numeric:tabular-nums}
+.tbl caption{caption-side:top;text-align:left;padding:12px 14px;font:600 14px var(--f-ui);border-bottom:1px solid var(--rule)}
+.tbl th,.tbl td{padding:9px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.tbl thead th{font:500 12px/1.3 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);background:color-mix(in srgb,var(--paper) 60%,var(--sheet))}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl td.num,.tbl th.num{text-align:right;font-family:var(--f-mono)}
+
+/* recap / check / bridge */
+.recap{margin:var(--s7) 0 var(--s5);padding:var(--s5);border-radius:14px;background:var(--ink);color:var(--paper)}
+.recap-h{font:500 11.5px/1 var(--f-mono)!important;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0 0 12px!important}
+.recap ul{margin:0;padding-left:1.2em;columns:2 300px;column-gap:32px}
+.recap li{break-inside:avoid;margin-bottom:8px;font-size:15.5px}
+.recap li::marker{color:var(--paper)}
+.check{margin:var(--s5) 0}
+.check-h{font:600 18px var(--f-display)!important;margin:0 0 12px!important}
+.check details{border:1px solid var(--rule);border-radius:10px;background:var(--sheet);margin-bottom:8px}
+.check summary{cursor:pointer;padding:12px 16px;font:500 15.5px/1.45 var(--f-ui);list-style:none;display:flex;gap:10px}
+.check summary::-webkit-details-marker{display:none}
+.check summary::before{content:"+";font:500 16px var(--f-mono);color:var(--accent);flex:0 0 auto}
+.check details[open] summary::before{content:"–"}
+.check details>*:not(summary){margin:0 16px 14px;font-size:15.5px}
+.bridge{margin-top:var(--s6)!important;padding-top:var(--s4);border-top:1px solid var(--rule);color:var(--ink-2);font-style:italic}
+.xref{white-space:nowrap}
+
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s7)}
+.pager a{display:block;padding:var(--s4) var(--s5);border:1px solid var(--rule);border-radius:12px;background:var(--sheet);text-decoration:none;color:var(--ink);font:500 15px/1.35 var(--f-ui)}
+.pager a:hover{border-color:var(--accent)}
+.pager small{display:block;font:400 12px var(--f-mono);color:var(--ink-3);margin-bottom:4px;letter-spacing:.06em}
+.pager .next{text-align:right;grid-column:2}
+
+/* ——— schema (Крысько, Маклаков) ——— */
+.schema,.demo{margin:var(--s6) 0;border:1px solid var(--rule);border-radius:16px;background:var(--sheet);overflow:hidden}
+.sc-head,.demo-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.sc-head h4,.demo-head h4{margin:0!important;font:600 16px/1.3 var(--f-display)!important}
+.sc-head small,.demo-head small{font:400 12px var(--f-mono);color:var(--ink-3)}
+.sc-body{padding:20px 14px 8px;overflow-x:auto}
+.sc-hint{font:400 13px var(--f-ui);color:var(--ink-3);padding:0 18px 12px}
+.node{font:500 14px/1.3 var(--f-ui);border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:8px;padding:9px 12px;cursor:pointer;text-align:center;transition:background .15s,color .15s,transform .15s;min-width:0}
+.node:hover{background:var(--tint)}
+.node.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.node.root{font:600 16px/1.2 var(--f-display);padding:14px 22px;border-width:2px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.node.root.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.node.grp{font-weight:600;background:color-mix(in srgb,var(--tint) 60%,var(--sheet))}
+.node.lbl{border-style:dashed;cursor:default;background:transparent;font:500 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);border-color:var(--rule)}
+.node.pill{border-radius:999px}
+/* org tree */
+.tree{display:flex;justify-content:center;min-width:max-content;padding:0 6px}
+.tree ul{display:flex;justify-content:center;padding:22px 0 0;margin:0;position:relative;list-style:none}
+.tree li{display:flex;flex-direction:column;align-items:center;position:relative;padding:22px 6px 0;margin:0}
+.tree>ul{padding-top:0}.tree>ul>li{padding-top:0}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:22px;border-top:1.5px solid var(--ink-3)}
+.tree li::after{right:auto;left:50%;border-left:1.5px solid var(--ink-3)}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:22px}
+.tree li:only-child>.node::before{content:"";position:absolute}
+.tree li:first-child::before,.tree li:last-child::after{border:0}
+.tree li:last-child::before{border-right:1.5px solid var(--ink-3);border-radius:0 6px 0 0}
+.tree li:first-child::after{border-radius:6px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:1.5px solid var(--ink-3)}
+.tree>ul>li::before,.tree>ul>li::after{display:none}
+.tree li:only-child::before{display:block;border:0;border-left:1.5px solid var(--ink-3);left:50%;width:0;right:auto}
+.tree .node{max-width:190px}
+.tree li.col>ul{flex-direction:column;align-items:stretch;padding-left:0}
+.tree li.col>ul>li{padding-top:10px}
+.tree li.col>ul>li::before,.tree li.col>ul>li::after{display:none}
+.tree li.col>ul>li:first-child{padding-top:22px}
+.tree li.col>ul::after{content:"";position:absolute;top:0;bottom:20px;left:50%;border-left:1.5px dotted var(--ink-3);z-index:0}
+.tree li.col>ul>li>.node{position:relative;z-index:1;width:100%}
+/* hub */
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a . b" "c h d" ". e .";gap:18px;max-width:640px;margin:0 auto;align-items:center}
+.hub .node{min-height:56px;display:grid;place-items:center}
+.hub .h{grid-area:h;aspect-ratio:1.15;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);border:0;min-height:120px;font-size:15px}
+/* sc detail */
+.sc-detail{border-top:1px solid var(--rule);padding:16px 18px 18px;background:color-mix(in srgb,var(--paper) 55%,var(--sheet));font:400 15.5px/1.6 var(--f-body);min-height:84px}
+.sc-detail h5{margin:0 0 6px;font:600 15px var(--f-ui);color:var(--accent)}
+.sc-detail p{margin:0 0 8px}.sc-detail p:last-child{margin:0}
+.sc-detail .go{font:500 13px var(--f-ui)}
+.sc-detail .placeholder{color:var(--ink-3);font:400 14px var(--f-ui)}
+.sc-tools{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 12.5px/1 var(--f-ui);border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:7px 11px;cursor:pointer;color:var(--ink-2)}
+.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (max-width:640px){
+  .tree{display:block;min-width:0}
+  .tree ul{display:block;padding:0 0 0 18px;border-left:1.5px solid var(--rule);margin-left:8px}
+  .tree>ul{border:0;padding:0;margin:0}
+  .tree li{display:block;padding:8px 0 0}
+  .tree li::before,.tree li::after,.tree ul ul::before,.tree li.col>ul::after{display:none!important}
+  .tree .node{max-width:none;width:100%;text-align:left}
+  .tree li.col>ul>li:first-child{padding-top:8px}
+  .hub{grid-template-columns:1fr 1fr;grid-template-areas:"h h" "a b" "c d" "e e"}
+  .hub .h{aspect-ratio:auto;clip-path:none;border-radius:10px;min-height:64px}
+}
+/* k22 table */
+.k22 table{min-width:640px}
+.k22 tbody tr{cursor:pointer}
+.k22 tbody tr:hover td{background:var(--tint)}
+.k22 tbody tr.on td{background:var(--accent);color:var(--accent-ink)}
+.k22 td:first-child{font-weight:600}
+
+/* ——— demos ——— */
+.demo-body{padding:18px;display:grid;gap:14px}
+.demo-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.demo label{font:500 13.5px/1.3 var(--f-ui);color:var(--ink-2);display:flex;flex-direction:column;gap:6px;min-width:min(220px,100%);flex:1 1 220px}
+.demo label output{font:500 13px var(--f-mono);color:var(--ink)}
+.demo input[type=range]{width:100%;accent-color:var(--accent)}
+.demo select{font:400 14px var(--f-ui);padding:7px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink)}
+.btn{font:500 14px/1 var(--f-ui);padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--tint);color:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.demo-out{font:400 14.5px/1.55 var(--f-ui);color:var(--ink-2);background:color-mix(in srgb,var(--paper) 55%,var(--sheet));border-radius:10px;padding:12px 14px}
+.demo-out b{color:var(--ink)}
+.demo .stage{background:var(--plate);color:var(--plate-ink);border-radius:12px;display:grid;place-items:center;overflow:hidden;position:relative;border:1px solid var(--rule)}
+.demo svg text{font-family:var(--f-ui)}
+.demo .stage svg{display:block;width:100%;height:auto}
+.demo .ink-svg{color:var(--ink)}
+.stat{font:500 28px/1 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.small{font:400 13px/1.45 var(--f-ui);color:var(--ink-3)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font:500 13px var(--f-ui);cursor:pointer;color:var(--ink-2)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.big-word{font:500 clamp(26px,6vw,44px)/1.2 var(--f-mono);letter-spacing:.12em;text-align:center;padding:18px;color:var(--plate-ink)}
+
+/* ——— home ——— */
+.home{max-width:1080px;margin:0 auto}
+.hero{padding:var(--s5) 0 var(--s6);border-bottom:1px solid var(--rule);display:grid;gap:var(--s5)}
+.hero .eyebrow{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0}
+.hero h1{font:600 clamp(40px,7.4vw,92px)/.98 var(--f-display);letter-spacing:-.025em;margin:0;text-wrap:balance}
+.hero h1 span{display:block;background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{font-size:clamp(18px,2.2vw,22px);max-width:60ch}
+.pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:14px;background:var(--sheet);overflow:hidden}
+.pipeline a{padding:16px 14px;text-decoration:none;color:var(--ink);border-right:1px solid var(--rule);display:grid;gap:6px;align-content:start;position:relative}
+.pipeline a:last-child{border-right:0}
+.pipeline a:hover{background:var(--tint)}
+.pipeline small{font:500 11px var(--f-mono);color:var(--ink-3);letter-spacing:.08em}
+.pipeline b{font:600 15px/1.25 var(--f-display)}
+.pipeline span{font:400 13px/1.4 var(--f-ui);color:var(--ink-2)}
+.pipeline a:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:16px;width:18px;height:18px;display:grid;place-items:center;background:var(--sheet);border:1px solid var(--rule);border-radius:50%;font:500 11px var(--f-ui);color:var(--ink-3);z-index:1}
+.home h2.sec{font:600 26px/1.2 var(--f-display);margin:var(--s7) 0 var(--s4)}
+.prof-word{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--s6);align-items:start}
+.prof-word p{font-size:17.5px}
+.legend{display:grid;gap:10px;font:400 14px/1.45 var(--f-ui)}
+.legend .note{margin:0;font-size:14px;padding:12px 14px}
+.parts{display:grid;gap:var(--s5)}
+.part{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s5);padding-top:var(--s5);border-top:1px solid var(--rule)}
+.part h3{font:600 18px/1.25 var(--f-display);margin:0}
+.part h3 small{display:block;font:500 12px var(--f-mono);color:var(--ink-3);letter-spacing:.1em;margin-bottom:6px}
+.part ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.part li a{display:grid;grid-template-columns:30px 1fr;gap:4px;padding:12px 14px;border-radius:10px;background:var(--sheet);border:1px solid var(--rule);text-decoration:none;color:var(--ink);font:500 14.5px/1.35 var(--f-ui);height:100%}
+.part li a:hover{border-color:var(--accent)}
+.part li a .n{font:500 12px var(--f-mono);color:var(--ink-3);padding-top:2px}
+.part li a em{grid-column:2;font:400 12.5px/1.4 var(--f-ui);font-style:normal;color:var(--ink-3)}
+.sources{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.sources li{padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--sheet);font:400 14px/1.5 var(--f-ui);color:var(--ink-2)}
+.sources li b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.sources li::before{content:"";display:block;width:24px;height:4px;border-radius:2px;background:var(--src);margin-bottom:10px}
+
+/* glossary */
+.gl-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 var(--s4)}
+.gl-tools input{flex:1 1 260px;font:400 15px var(--f-ui);padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink)}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:var(--s4)}
+.letters button{font:500 13px var(--f-mono);width:32px;height:32px;border-radius:8px;border:1px solid var(--rule);background:var(--sheet);cursor:pointer;color:var(--ink-2)}
+.letters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gl-list{display:grid;gap:0;border:1px solid var(--rule);border-radius:12px;background:var(--sheet);max-width:none!important}
+.gl-item{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:6px 24px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.gl-item:last-child{border-bottom:0}
+.gl-item dt{font:600 16px/1.35 var(--f-ui);margin:0}
+.gl-item dt small{display:block;font:400 12.5px/1.4 var(--f-mono);color:var(--ink-3);margin-top:3px}
+.gl-item dd{margin:0;font-size:15.5px}
+.gl-item dd a{font:500 13px var(--f-ui);margin-left:6px}
+.gl-count{font:400 13px var(--f-mono);color:var(--ink-3)}
+
+/* quiz */
+.qz{max-width:none!important;display:grid;gap:var(--s4)}
+.qz-setup{display:grid;gap:12px;padding:var(--s5);border:1px solid var(--rule);border-radius:14px;background:var(--sheet)}
+.qz-card{padding:var(--s5);border:1px solid var(--rule);border-radius:14px;background:var(--sheet)}
+.qz-card .qn{font:500 12px var(--f-mono);color:var(--ink-3);letter-spacing:.08em;margin:0 0 8px}
+.qz-card .qq{font:600 19px/1.45 var(--f-ui);margin:0 0 14px}
+.qz-opts{display:grid;gap:8px}
+.qz-opts button{text-align:left;padding:12px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--sheet);cursor:pointer;font:400 15.5px/1.45 var(--f-ui);color:var(--ink);display:grid;grid-template-columns:26px 1fr;gap:6px}
+.qz-opts button:hover:not(:disabled){border-color:var(--accent)}
+.qz-opts button .k{font:500 13px var(--f-mono);color:var(--ink-3);padding-top:2px}
+.qz-opts button.right{border-color:var(--ok);background:var(--ok-tint)}
+.qz-opts button.wrong{border-color:var(--bad);background:var(--bad-tint)}
+.qz-opts button:disabled{cursor:default}
+.qz-ex{margin-top:12px;font:400 15px/1.55 var(--f-ui);color:var(--ink-2);padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--paper) 55%,var(--sheet))}
+.qz-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.qz-prog{flex:1 1 200px;height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
+.qz-prog i{display:block;height:100%;background:var(--spectrum);width:var(--w,0)}
+.mini-quiz{margin:var(--s5) 0}
+
+/* responsive frame */
+@media (max-width:980px){
+  .frame{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;inset:60px auto 0 0;width:min(320px,86vw);z-index:35;background:var(--paper);transform:translateX(-102%);transition:transform .22s;box-shadow:var(--shadow);height:auto}
+  body.rail-open .rail{transform:none}
+  .menu-btn{display:inline-block}
+  .brand span{display:none}
+  .prof-word{grid-template-columns:minmax(0,1fr)}
+  .part{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+}
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .pipeline{grid-template-columns:minmax(0,1fr)}
+  .pipeline a{border-right:0;border-bottom:1px solid var(--rule)}
+  .pipeline a:last-child{border-bottom:0}
+  .pipeline a:not(:last-child)::after{content:"↓";right:auto;left:18px;top:auto;bottom:-9px}
+  .gl-item{grid-template-columns:minmax(0,1fr)}
+  .pager{grid-template-columns:minmax(0,1fr)}.pager .next{grid-column:1}
+  .search{flex-basis:auto}
+  .brand b{font-size:13px}
+}
+
+/* ——— сенсорлық экрандар: батырмалар мен навигацияның сенімді жұмысы ——— */
+a,button,summary,[role=button],.node,.anno-lbl,input,select{touch-action:manipulation;-webkit-tap-highlight-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.scrim{position:fixed;inset:0;z-index:34;background:rgba(10,15,20,.38);border:0;padding:0;margin:0;width:100%;cursor:pointer}
+@media (max-width:980px){
+  .rail{top:calc(env(safe-area-inset-top,0px) + var(--top-h,64px));inset-inline-start:0;bottom:0;padding-bottom:calc(var(--s7) + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch;visibility:hidden}
+  body.rail-open .rail{visibility:visible}
+  body.rail-open{overflow:hidden}
+  .rail a{min-height:44px;align-items:center;padding:10px 10px}
+  .menu-btn{min-height:40px;min-width:44px}
+}
+@media (pointer:coarse){
+  .chip,.seg button,.letters button{min-height:40px}
+  .btn{min-height:44px}
+  .node{min-height:44px}
+  .check summary{min-height:48px;align-items:center}
+  .pager a{min-height:64px}
+  .qz-opts button{min-height:48px}
+  .toc-local a,.part li a,.sources a{display:inline-block;padding-block:4px}
+  .anno-lbl{min-height:max(var(--mh,0px),22px)}
+  .demo input[type=range]{height:32px}
+}
+@media (hover:none){
+  .node:hover{background:var(--sheet)}
+  .node.root:hover{background:var(--ink)}
+  .node.grp:hover{background:color-mix(in srgb,var(--tint) 60%,var(--sheet))}
+  .node.on,.node.on:hover{background:var(--accent);color:var(--accent-ink)}
+  .rail a:hover{background:transparent}
+  .rail a[aria-current="page"]{background:var(--tint)}
+  .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .btn.ghost:hover{background:transparent;color:var(--ink)}
+  .anno-lbl:hover{background:var(--plate);color:var(--plate-ink)}
+  .anno-lbl.on{background:var(--accent);color:var(--accent-ink)}
+}
+.menu-btn{align-items:center;gap:6px}
+.menu-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;flex:0 0 auto}
+@media (max-width:980px){.menu-btn{display:inline-flex}}
+@media (max-width:560px){
+  .menu-btn span{display:none}
+  .menu-btn{padding:8px 10px}
+  .brand{flex:1 1 auto;overflow:hidden}
+  .brand b{overflow:hidden;text-overflow:ellipsis}
+  .search{flex:0 0 40px;transition:flex-basis .2s}
+  .search input{padding-left:30px;color:transparent;cursor:pointer}
+  .search input::placeholder{color:transparent}
+  .search:focus-within{position:absolute;left:12px;right:12px;flex:none;z-index:5}
+  .search:focus-within input{color:var(--ink);cursor:text}
+  .search:focus-within input::placeholder{color:var(--ink-3)}
+  .topbar-in{position:relative;gap:8px}
+}
+.tree>ul>li::before,.tree>ul>li::after{display:none!important}.tree>ul>li{padding-top:0!important}
+
+.toc-local{padding:0}
+.toc-local summary{cursor:pointer;list-style:none;padding:12px 16px;font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:8px;align-items:center;min-height:44px}
+.toc-local summary::-webkit-details-marker{display:none}
+.toc-local summary::before{content:"+";color:var(--accent);font-size:15px}
+.toc-local details[open] summary::before{content:"–"}
+.toc-local ol{padding:0 16px 14px 36px}
+
+/* JavaScript жұмыс істемейтін көрсеткіштер (мысалы, мессенджердің ішкі HTML қарау құралы): бәрі бір бетте, сілтемелер якорь бойынша */
+html:not(.js) .search,html:not(.js) .theme-btn,html:not(.js) .scrim{display:none!important}
+html:not(.js) main>section{border-bottom:1px solid var(--rule);padding-bottom:var(--s7);margin-bottom:var(--s7)}
+html:not(.js) .demo:empty,html:not(.js) .schema:empty,html:not(.js) .anno:empty{display:none}
+html:not(.js) #courseMap::before{content:"Тарауды ашу үшін атауын басыңыз — бет сол тарауға жылжиды.";display:block;font:400 14px var(--f-ui);color:var(--ink-3);margin-bottom:8px}
+
+/* Мәзір JavaScript-сіз де ашылады: батырма — #rail сілтемесі, ашық күй — :target */
+a.menu-btn{color:var(--ink);text-decoration:none}
+.rail .rail-close{display:none}
+@media (max-width:980px){
+  .rail:target{transform:none;visibility:visible}
+  .rail .rail-close{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 var(--s3);border:1px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink-2);text-decoration:none;font:500 14px var(--f-ui)}
+}
+
+
+/* ===================== «Ес» сайтына қосымша ===================== */
+[data-src="luria"]{--src:#c2410c}[data-src="babaev"]{--src:#0e7490}
+.person.has-img{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
+.person.has-img>img{width:96px;height:auto;border-radius:8px;border:1px solid var(--rule);background:#fff;filter:grayscale(1)}
+@media (max-width:480px){.person.has-img{grid-template-columns:72px minmax(0,1fr)}.person.has-img>img{width:72px}}
+figure.fig>img{max-height:480px}
+
+/* жағдаяттық есептер */
+.cases .case-list{display:grid;gap:14px}
+.case{padding:16px;border:1px solid var(--rule);border-radius:12px;background:var(--sheet)}
+.case-n{font:500 11.5px var(--f-mono)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 6px!important}
+.case-q{font:500 16px/1.5 var(--f-ui)!important;margin:0 0 12px!important}
+.case-score{font-weight:500}
+
+/* интерактивтерге ортақ */
+.word-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px}
+.wchip{font:500 15px/1 var(--f-ui);padding:10px 14px;border-radius:999px;border:1.5px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer;min-height:40px}
+.wchip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.wchip.ok{border-color:var(--ok);background:var(--ok-tint)}
+.wchip.bad{border-color:var(--bad);background:var(--bad-tint)}
+.wchip.miss{border-style:dashed;color:var(--ink-3)}
+.wchip:disabled{cursor:default}
+.show-box{min-height:160px;display:grid;place-items:center;padding:18px;background:var(--plate);color:var(--plate-ink);border-radius:12px;border:1px solid var(--rule);text-align:center}
+.show-box .big-word{padding:6px}
+.timer{font:500 13px var(--f-mono);color:var(--ink-3)}
+.demo textarea,.demo input[type=text]{width:100%;font:400 16px/1.5 var(--f-ui);padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink)}
+.demo textarea{min-height:96px;resize:vertical}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(110px,38%) minmax(0,1fr);gap:10px;align-items:center;font:400 14px/1.35 var(--f-ui)}
+.bar-row .track{height:26px;border-radius:6px;background:color-mix(in srgb,var(--rule) 60%,transparent);position:relative;overflow:hidden}
+.bar-row .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar-row .fill.alt{background:var(--signal)}
+.bar-row .fill.ok{background:var(--ok)}
+.bar-row .val{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:500 12.5px var(--f-mono);color:var(--ink)}
+@media (max-width:520px){.bar-row{grid-template-columns:minmax(0,1fr)}.bar-row .track{height:22px}}
+.chart svg{width:100%;height:auto;display:block;color:var(--ink)}
+.chart .ax{stroke:var(--ink-3);stroke-width:1}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .lbl{fill:var(--ink-3);font:400 11px var(--f-ui)}
+.chart .ln{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.chart .pt{cursor:pointer}
+.legend-row{display:flex;flex-wrap:wrap;gap:8px 16px;font:400 13px var(--f-ui);color:var(--ink-2)}
+.legend-row i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.flow{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px;align-items:stretch}
+.flow .node{display:grid;place-items:center;min-height:72px}
+@media (max-width:640px){.flow{grid-template-columns:minmax(0,1fr)}}
+.tl{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory}
+.tl button{flex:0 0 auto;scroll-snap-align:start;text-align:left;border:1.5px solid var(--rule);background:var(--sheet);border-radius:10px;padding:10px 12px;cursor:pointer;font:500 13.5px/1.3 var(--f-ui);color:var(--ink);max-width:180px}
+.tl button small{display:block;font:500 11.5px var(--f-mono);color:var(--ink-3);margin-bottom:4px}
+.tl button.on{border-color:var(--accent);background:var(--tint)}
+.loci{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.loci .spot{border:1.5px dashed var(--rule);border-radius:10px;padding:10px;min-height:76px;font:400 13px/1.35 var(--f-ui);background:var(--sheet)}
+.loci .spot b{display:block;font:600 13px var(--f-ui);color:var(--accent);margin-bottom:4px}
+@media (max-width:640px){.loci{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pick-img{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pick-img button{border:2px solid var(--rule);border-radius:10px;background:#fff;padding:0;cursor:pointer;overflow:hidden;aspect-ratio:1;background-repeat:no-repeat}
+.pick-img button.ok{border-color:var(--ok)}.pick-img button.bad{border-color:var(--bad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.node.grp.on,.node.pill.on,.node.lbl.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ===== Зейін демолары ===== */
+:root{--zy-plate-red:#C0281E;--zy-plate-blue:#1F5FBF;--zy-red:#C0281E;--zy-blue:#1F5FBF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--zy-red:#FF8A80;--zy-blue:#8DB8FF}}
+:root[data-theme="dark"]{--zy-red:#FF8A80;--zy-blue:#8DB8FF}
+.demo .btn,.demo .seg button,.demo .wchip,.demo .chip,.zy-opt,.zy-colc,.zy-tl button,.zy-ticks button,.zy-bd button,.zy-gorbov button,.zy-schulte button{min-height:44px;touch-action:manipulation}
+.demo .seg{border-radius:14px;max-width:100%}
+.demo .seg button{padding:6px 12px;text-align:center}
+.zy-svg{width:100%;max-width:560px;margin:0 auto}
+.zy-svg svg{display:block;width:100%;height:auto}
+.zy-svg svg *{touch-action:manipulation}
+.zy-m0{margin:0!important}.zy-mt{margin-top:10px}
+.zy-cap{font:500 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px}
+p.zy-q{font:500 16px/1.5 var(--f-ui);margin:0;color:var(--ink)}
+.zy-h5{margin:6px 0 0;font:600 15px var(--f-ui);color:var(--ink)}
+.zy-ul{margin:0;padding-left:20px;font:400 14px/1.6 var(--f-ui);color:var(--ink-2)}
+.zy-ul b{color:var(--ink)}
+.demo label.zy-inline{flex-direction:row;align-items:center;flex:0 0 auto;min-width:0;gap:8px;min-height:44px}
+.zy-inline input{width:20px;height:20px;accent-color:var(--accent)}
+.zy-big{min-height:56px!important;padding:12px 26px!important;font-size:16px!important}
+/* svg мәтіні мен фигуралары */
+.zy-t{fill:var(--ink);font:500 12px var(--f-ui)}
+.zy-t-sm{fill:var(--ink-2);font:400 10.5px var(--f-ui)}
+.zy-t-b{fill:var(--ink);font:700 15px var(--f-ui)}
+.zy-t-cap{fill:var(--ink-2);font:600 12.5px var(--f-ui)}
+.zy-t-acc{fill:var(--accent);font:600 12px var(--f-ui)}
+.zy-t-inv{fill:var(--sheet);font:600 11px var(--f-ui);pointer-events:none}
+.zy-axis{stroke:var(--ink-3);stroke-width:1}
+.zy-box{fill:var(--sheet);stroke:var(--ink-3);stroke-width:1.2}
+.zy-route{fill:none;stroke:var(--ink-3);stroke-width:1.6;transition:stroke .25s}
+.zy-route.on{stroke:var(--signal);stroke-width:3}
+.zy-dot{fill:var(--signal);pointer-events:none}
+/* сәйкестендіру және сұрыптау */
+.zy-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
+@media (max-width:640px){.zy-match{grid-template-columns:minmax(0,1fr)}}
+.zy-col{display:grid;gap:8px}
+.zy-opt{width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid var(--rule);background:var(--sheet);color:var(--ink);font:400 14.5px/1.4 var(--f-ui);cursor:pointer;overflow-wrap:anywhere}
+.zy-opt.on{border-color:var(--accent);background:var(--tint)}
+.zy-opt.right{border-color:var(--ok);background:var(--ok-tint)}
+.zy-opt.wrong{border-color:var(--bad);background:var(--bad-tint)}
+.zy-opt:disabled{cursor:default;color:var(--ink)}
+.zy-card{padding:14px;border:1px solid var(--rule);border-radius:12px;display:grid;gap:10px}
+.zy-cats{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+/* кестелер телефонда карточкаға айналады (ұяшықтарда data-l болса) */
+@media (max-width:640px){
+  .tbl table:has(td[data-l]){min-width:0!important;width:100%}
+  .tbl table:has(td[data-l]) thead{display:none}
+  .tbl table:has(td[data-l]) tr{display:block;border-bottom:1px solid var(--rule);padding:6px 0}
+  .tbl table:has(td[data-l]) tr:last-child{border-bottom:0}
+  .tbl table:has(td[data-l]) td,.tbl table:has(td[data-l]) th[scope=row]{display:block;border:0!important;padding:4px 14px!important;text-align:left}
+  .tbl table:has(td[data-l]) td::before{content:attr(data-l);display:block;font:500 10.5px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+}
+
+/* «rows» схемасы телефонда тігінен жиналады */
+@media (max-width:560px){
+  .sc-rowline{grid-template-columns:minmax(0,1fr)!important;gap:4px!important}
+  .sc-rowline>.node{justify-self:stretch}
+  .sc-rowline>.sc-arrow{transform:rotate(90deg);line-height:1}
+}
+[data-src="slides"]{--src:#5B47C9}
+
+/* ғылыми сілтеме [n, б.] */
+.ref{all:unset;cursor:pointer;font:500 .78em/1 var(--f-mono);color:var(--ink-3);white-space:nowrap;padding:2px 1px;border-radius:3px;touch-action:manipulation}
+.ref:hover,.ref.on{color:var(--accent);background:var(--tint)}
+.ref:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ref-pop{position:absolute;z-index:60;max-width:min(340px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow);padding:10px 12px;font:400 13px/1.45 var(--f-ui)}
+.ref-pop b{display:block;font-weight:600;margin-bottom:2px;color:var(--accent)}
+ol.refs{padding-left:1.4em}ol.refs li{margin:0 0 var(--s3)}
+
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="menu-btn" id="menuBtn" href="#rail" role="button" aria-controls="rail" aria-expanded="false" aria-label="Тараулар тізімін ашу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Мазмұны</span></a>
+    <a class="brand" href="#s00"><b>Темперамент</b><span>жалпы психология · 13-дәріс</span></a>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Іздеу: ұғым, ғалым, тарау…" autocomplete="off" aria-label="Сайттан іздеу">
+      <div class="search-res" id="qres" hidden></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Түнгі/күндізгі режим"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+  </div>
+  <div class="spectrum-bar" id="spbar"><i></i></div>
+</header>
+<button class="scrim" id="scrim" type="button" aria-label="Мазмұнды жабу" hidden></button>
+<div class="frame">
+  <nav class="rail" id="rail" aria-label="Тараулар"><a class="rail-close" href="#main">✕ Мазмұнды жабу</a><ol><li><a href="#s00"><span class="n">⌂</span><span>Басты бет</span><span class="seen"></span></a></li></ol><h2>I бөлім · Темперамент деген не?</h2><ol><li><a href="#s01"><span class="n">01</span><span>Темперамент және оның типтері</span><span class="seen"></span></a></li></ol><h2>II бөлім · Темперамент типологиялары</h2><ol><li><a href="#s02"><span class="n">02</span><span>Гуморалдық типология: Гиппократ пен Гален</span><span class="seen"></span></a></li><li><a href="#s03"><span class="n">03</span><span>Конституциялық типология: Кречмер мен Шелдон</span><span class="seen"></span></a></li><li><a href="#s04"><span class="n">04</span><span>Павловтың ЖЖЖ типтері туралы ілімі</span><span class="seen"></span></a></li></ol><h2>Қосымша</h2><ol><li><a href="#s05"><span class="n">05</span><span>Терминдер сөздігі</span><span class="seen"></span></a></li></ol></nav>
+  <main id="main">
+<section class="home" id="s00" data-title="Басты бет">
+  <div class="hero">
+    <p class="eyebrow">Жалпы психология · 13-дәріс</p>
+    <h1>Темперамент<span>психиканың қарқыны мен күші</span></h1>
+    <p class="lede">Бір топтағы төрт студентке бір жаңалықты айтыңыз: емтихан ертеңге ауысты. Біреуі бірден ашуланып, деканатқа жүгіреді. Екіншісі күліп, жоспарын тез өзгертеді. Үшіншісі «жарайды» деп, ісін жайымен жалғастыра береді. Төртіншісі үнсіз қалады, бірақ түні бойы уайымдайды. Жаңалық бір, ал жауап төрт түрлі. Бұл айырманың бір себебі — темперамент.</p>
+    <nav class="pipeline" aria-label="Тараулар">
+      <a href="#s01"><small>01</small><b>Темперамент және типтері</b><span>Анықтамасы, төрт тип</span></a>
+      <a href="#s02"><small>02</small><b>Гиппократ пен Гален</b><span>Гуморалдық типология</span></a>
+      <a href="#s03"><small>03</small><b>Кречмер мен Шелдон</b><span>Конституциялық типология</span></a>
+      <a href="#s04"><small>04</small><b>Павлов</b><span>ЖЖЖ типтері туралы ілім</span></a>
+    </nav>
+  </div>
+
+  <h2 class="sec">Сайт туралы</h2>
+  <div class="prof-word">
+    <div>
+      <p>Сайт силлабустағы 13-дәрістің төрт сұрағын қамтиды: темперамент типтері, гуморалдық типология (Гиппократ, Гален), конституциялық типология (Кречмер, Шелдон) және Павловтың жоғары жүйке жүйесінің (ЖЖЖ) типтері туралы ілімі. Әр тарау бір сұраққа арналған.</p>
+      <p>Ойдың жанындағы квадрат жақша дереккөзді көрсетеді: <b><button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 554 б.]</button></b> — төмендегі тізімдегі 2-кітаптың 554-беті. Жақшаны бассаңыз, кітаптың толық аты шығады.</p>
+    </div>
+    <div class="legend">
+      <aside class="note try"><p class="note-h">Тапсырмалар</p><p>Әр тарауда интерактив тапсырма, өзін-өзі тексеру сұрақтары және жағдаяттық тест бар.</p></aside>
+      <aside class="note diff"><p class="note-h">Дереккөздер не дейді?</p><p>Кітаптар бір мәселені әртүрлі берсе, айырмасын көрсетеміз.</p></aside>
+    </div>
+  </div>
+
+  <h2 class="sec">Мазмұны</h2>
+  <div class="parts" id="courseMap"><div class="part"><h3><small>I БӨЛІМ</small>Темперамент деген не?<span class="small" style="display:block;font-weight:400;margin-top:6px">Анықтамасы, қасиеттері, төрт классикалық тип</span></h3><ol><li><a href="#s01"><span class="n">01</span><span>Темперамент және оның типтері</span><em>Екі студент бір тақырыпты бірдей жақсы біледі. Біреуі жауапты бірден, қолын сермеп, дауыстап айтады. Екіншісі ойланып ал…</em></a></li></ol></div><div class="part"><h3><small>II БӨЛІМ</small>Темперамент типологиялары<span class="small" style="display:block;font-weight:400;margin-top:6px">Гуморалдық, конституциялық типологиялар және Павловтың ЖЖЖ типтері</span></h3><ol><li><a href="#s02"><span class="n">02</span><span>Гуморалдық типология: Гиппократ пен Гален</span><em>«Қаны қызу», «өті жарылды» деген сөздерді естіген шығарсыз. Адамның мінез-құлқын денедегі сұйықтықпен байланыстыру — өте…</em></a></li><li><a href="#s03"><span class="n">03</span><span>Конституциялық типология: Кречмер мен Шелдон</span><em>«Толық адам ақкөңіл болады», «арық адам ашушаң» деген сөздерді жиі естиміз. XX ғасырдың бірінші жартысында екі ғалым осы…</em></a></li><li><a href="#s04"><span class="n">04</span><span>Павловтың ЖЖЖ типтері туралы ілімі</span><em>Павлов темпераментті зерттеймін деп мақсат қоймаған. Ол иттерде шартты рефлекстің қалай түзілетінін зерттеді. Иттерде ша…</em></a></li></ol></div><div class="part"><h3><small>ҚОСЫМША</small><span class="small" style="display:block;font-weight:400;margin-top:6px">Терминдер сөздігі</span></h3><ol><li><a href="#s05"><span class="n">05</span><span>Терминдер сөздігі</span><em>Барлық тараулардағы негізгі ұғымдар, орысша және ағылшынша баламасымен. Сілтемені бассаңыз, тарауға өтесіз.</em></a></li></ol></div></div>
+
+  <h2 class="sec" id="refs">Дереккөздер</h2>
+  <ol class="refs">
+    <li>Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). — Алматы: NURPRESS, 2013. (18-дәрісбаян «Темперамент», 215–224 б.). Қазақша терминдер негізінен осы кітаптан алынды.</li>
+    <li>Маклаков А. Г. Общая психология: учебник для вузов. — СПб.: Питер, 2016. (Глава 24 «Темперамент», с. 553–566).</li>
+    <li>Немов Р. С., Романова Е. С. Общая психология. Ч. 2. — М.: ВЛАДОС, 2021. (Глава 21 «Темперамент», с. 227–256).</li>
+  </ol>
+</section>
+<section class="ch" id="s01" data-part="I" data-title="Темперамент және оның типтері">
+  <header class="ch-head">
+    <p class="ch-kicker">I бөлім · Темперамент деген не?</p>
+    <h2>Темперамент және оның типтері</h2>
+    <p class="lede">Екі студент бір тақырыпты бірдей жақсы біледі. Біреуі жауапты бірден, қолын сермеп, дауыстап айтады. Екіншісі ойланып алып, баппен, баяу сөйлейді. Темперамент адамның не айтатынына емес, қалай айтатынына әсер етеді.</p>
+    <ul class="srcs"><li><button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 215–216 б.]</button></li><li><button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 219–222 б.]</button></li><li><button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 553–555 б.]</button></li><li><button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 562–565 б.]</button></li><li><button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 228–231 б.]</button></li><li><button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 236–238 б.]</button></li></ul>
+  </header>
+  <nav class="toc-local"></nav>
+
+  <h3 id="s01-def">Анықтамасы</h3>
+  <div class="def"><p class="def-term">Темперамент</p><p>Адамның психикалық әрекетінің динамикасын, яғни қарқыны мен күшін айқындайтын дара қасиеттерінің жиынтығы. Бұл қасиеттер әрекеттің мазмұнына, мақсатына, түрткісіне қарамай, кез келген істе бірдей көрінеді және есейген шақта да көп өзгермейді <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 215 б.]</button>.</p></div>
+  <p>Темперамент адамның <b>не</b> ойлайтынын, <b>неге</b> ұмтылатынын көрсетпейді. Ол психикалық процестер мен әрекеттің <b>қаншалықты жылдам, күшті, тұрақты</b> өтетінін сипаттайды: адам іске қаншалықты тез кіріседі, бір істен екіншісіне қалай ауысады, эмоциясы қаншалықты тез тұтанып, қанша уақыт сақталады <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 228 б.]</button>.</p>
+  <p>Темпераменттің екі негізгі құрамдас бөлігі бар: <dfn>белсенділік</dfn> және <dfn>эмоциялылық</dfn>. Белсенділік адамның қаншалықты қарқынды, шапшаң не, керісінше, баяу, енжар екенін сипаттайды. Эмоциялылық сезімдердің қалай туып, қалай өтетінін көрсетеді: олардың жағымды не жағымсыз болуын және түрін (қуаныш, қайғы, қорқыныш, ашу) <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 553–554 б.]</button>.</p>
+  <p>Темперамент — тұлғаның биологиялық іргетасы. Тұлға қоғамда осы іргетас негізінде қалыптасады. Сондықтан темпераментке байланысты қасиеттер басқа психикалық құбылыстардан гөрі тұрақты келеді <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[1, 215 б.; 2, 553 б.]</button>.</p>
+
+  <h3 id="s01-props">Темперамент қасиеттері</h3>
+  <p>Төрт типті сипаттау үшін темпераменттің бірнеше қасиеті қолданылады <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[1, 220 б.; 2, 562–563 б.]</button>:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Қасиет</th><th>Нені көрсетеді</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Қасиет"><b>Сезімталдық</b><span class="orig">орыс. сензитивность</span></td><td data-l="Нені көрсетеді">Адам жауап беруі үшін сыртқы әсер қаншалықты әлсіз болуы жеткілікті</td></tr>
+      <tr><td data-l="Қасиет"><b>Реактивтілік</b> (жауап-әрекетке келу)</td><td data-l="Нені көрсетеді">Сыртқы не ішкі әсерге адам қаншалықты күшті, еріксіз жауап береді</td></tr>
+      <tr><td data-l="Қасиет"><b>Белсенділік</b></td><td data-l="Нені көрсетеді">Мақсатқа жету жолында кедергіні жеңуге қаншалықты күш жұмсайды</td></tr>
+      <tr><td data-l="Қасиет"><b>Реактивтілік пен белсенділіктің арақатынасы</b></td><td data-l="Нені көрсетеді">Адамның әрекетін не басқарады: кездейсоқ жағдай, көңіл-күй ме, әлде мақсаты мен ниеті ме</td></tr>
+      <tr><td data-l="Қасиет"><b>Икемділік — ригидтілік</b></td><td data-l="Нені көрсетеді">Жаңа жағдайға тез және оңай бейімделе ме, әлде бұрынғы әдетінен айнымай ма</td></tr>
+      <tr><td data-l="Қасиет"><b>Әрекет қарқыны</b></td><td data-l="Нені көрсетеді">Сөйлеу, қимыл, ойлау жылдамдығы</td></tr>
+      <tr><td data-l="Қасиет"><b>Экстраверсия — интроверсия</b></td><td data-l="Нені көрсетеді">Адамның әрекеті сыртқы әсерге байланысты ма, әлде ішкі ой, бейне, өткен мен болашаққа ма</td></tr>
+      <tr><td data-l="Қасиет"><b>Эмоциялық қозғыштық</b></td><td data-l="Нені көрсетеді">Эмоция тууы үшін қандай әлсіз әсер жеткілікті және ол қаншалықты тез пайда болады</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="s01-types">Төрт классикалық тип</h3>
+  <p>Ерте заманнан бері темпераменттің төрт типі бөлінеді: холерик, сангвиник, флегматик, меланхолик. Олардың ең басты айырмасы — сезімнің қаншалықты <b>тез</b> пайда болуы және қаншалықты <b>күшті</b> болуы <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 554 б.]</button>:</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Сезім күшті</th><th>Сезім әлсіз</th></tr></thead>
+    <tbody>
+      <tr><th>Сезім тез пайда болады</th><td><b>Холерик</b></td><td><b>Сангвиник</b></td></tr>
+      <tr><th>Сезім баяу пайда болады</th><td><b>Меланхолик</b></td><td><b>Флегматик</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>Холерик пен сангвиниктің қимылы шапшаң, сезімін сөзімен, жүзімен, қолымен ашық білдіреді. Меланхолик пен флегматиктің қимылы баяу, сезімі сыртқа аз шығады <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 554 б.]</button>.</p>
+  <ul class="steps">
+    <li><b>Сангвиник.</b> Шапшаң, қозғалмалы, айналасындағының бәріне тез үн қатады. Көңіл-күйі жүзінен бірден білінеді, бірақ сезімі терең емес, тез ауысады. Жаңа іске оңай кіріседі, ұзақ шаршамай істейді, бір істен екіншісіне қиналмай ауысады. Жаңа адамдармен тез тіл табысады. Экстраверт <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[1, 220–221 б.; 2, 563 б.]</button>.</li>
+    <li><b>Холерик.</b> Сангвиник сияқты шапшаң әрі белсенді, бірақ реактивтілігі белсенділігінен басым. Сондықтан ұстамсыз, шыдамсыз, қызба. Сангвиникке қарағанда икемі кемдеу, инерттірек: қызығуы мен ниеті тұрақтырақ, табанды, бірақ зейінін ауыстыруы қиындау. Экстраверт <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[1, 221 б.; 2, 563 б.]</button>.</li>
+    <li><b>Флегматик.</b> Сабырлы, байсалды. Оны күлдіру де, мұңайту да оңай емес: айналасы күлкіден жығылып жатқанда да мызғымайды. Қимылы мен сөзі баяу, жаңа жағдайға қиын бейімделеді, әдетін өзгертуі ауыр. Есесіне қуатты, шыдамды, ұстамды, жұмыстан тез шаршамайды. Интроверт <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[1, 221 б.; 2, 563–564 б.]</button>.</li>
+    <li><b>Меланхолик.</b> Өте сезімтал, бірақ реактивтілігі төмен. Болмашы нәрседен көңілі түсіп, өкпелейді. Дауысы ақырын, қимылы баяу, өзіне сенімсіз, кішкене қиындықтан шегініп қалады. Тез шаршайды, зейіні тұрақсыз. Интроверт <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[1, 221 б.; 2, 564 б.]</button>.</li>
+  </ul>
+
+  <div class="demo" data-demo="s01_types"></div>
+
+  <h3 id="s01-good">Жақсы не жаман темперамент жоқ</h3>
+  <p>Әр темпераменттің күшті және әлсіз жағы бар. Холериктің жігері мен құштарлығы, сангвиниктің ширақтығы мен көпшілдігі, меланхоликтің сезімінің тереңдігі, флегматиктің сабыры — бәрі де құнды қасиеттер. Бірақ әр темпераментте жағымсыз қасиет те қалыптасуы мүмкін: холерик ұстамсыз, сангвиник жеңілтек, меланхолик тым тұйық, флегматик енжар болып кетуі ықтимал <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 555 б.; 1, 216 б.]</button>.</p>
+  <p>Темперамент адамның қабілеті мен дарынын да анықтамайды. Ұлы адамдардың арасында кез келген темпераменттің иесі кездеседі. Мысалы, екі атақты қолбасшы Суворов пен Кутузов темпераменті жағынан бір-біріне мүлде қарама-қарсы болған: біріншісі нағыз холерик, екіншісі флегматик <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 554–555 б.]</button>.</p>
+  <p>Қалыпты жағдайда адамның іс нәтижесі темпераментіне байланысты емес. Шапшаң адам да, баяу адам да бір жұмысты бірдей жақсы атқара алады. Айырма нәтижеде емес, оған жету <b>тәсілінде</b>: әркім өз темпераментіне ыңғайлы жолды табады <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[1, 222 б.; 2, 564 б.]</button>. Мысалы, сангвиник жұмысқа тез кіріседі, бірақ соңына қарай жалығып, қарқыны түседі. Меланхолик баяу бастайды, бірақ ортасы мен соңында жақсы жұмыс істейді. Ақырында екеуінің нәтижесі шамалас болады <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 236 б.]</button>.</p>
+
+  <h3 id="s01-mixed">Таза тип сирек кездеседі</h3>
+  <p>Адамдардың бәрін төрт типке бөліп тастауға болмайды. Тесттермен жүргізілген зерттеулерге қарағанда, классикалық төрт типтің біріне толық сай келетіндер — адамдардың төрттен бір бөлігінен аспайды. Шамамен жартысының темпераменті аралас, ал қалған төрттен бірін ешбір типке жатқызу мүмкін емес <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 237–238 б.]</button>. Бір адамның өзі түрлі жағдайда әр темпераменттің белгісін көрсетуі мүмкін <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 554 б.]</button>.</p>
+  <aside class="note diff"><p class="note-h">Дереккөздер не дейді?</p><p>Бір оқулық темперамент типі туа беріледі деген пікірді берік қалыптасқан деп санайды <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 564 б.]</button>. Екіншісі қарама-қайшы деректерді алға тартады: жасы ұлғайған сайын адамдардың көбі сабырлы бола түседі, қарттардың арасында холерик дерлік кездеспейді. Сондықтан темпераменттің мүлде өзгермейтіні туралы көзқарастың негізі толық емес деп есептейді <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 238 б.]</button>.</p></aside>
+
+  <div class="recap"><p class="recap-h">Негізгі түйіндер</p><ul>
+    <li>Темперамент психикалық әрекеттің мазмұнын емес, динамикасын (жылдамдығы, күші, тұрақтылығы) сипаттайды.</li>
+    <li>Оның екі құрамдас бөлігі бар: белсенділік және эмоциялылық.</li>
+    <li>Төрт тип сезімнің пайда болу жылдамдығы мен күші бойынша ажыратылады: холерик (тез, күшті), сангвиник (тез, әлсіз), меланхолик (баяу, күшті), флегматик (баяу, әлсіз).</li>
+    <li>Жақсы не жаман темперамент жоқ. Темперамент қабілетті де, іс нәтижесін де анықтамайды, тек оған жету тәсіліне әсер етеді.</li>
+    <li>Таза типтер сирек кездеседі, адамдардың көпшілігінің темпераменті аралас.</li>
+  </ul></div>
+  <div class="check"><p class="check-h">Өзін-өзі тексеру</p>
+    <details><summary>Темперамент пен тұлғаның басқа қасиеттерінің (мысалы, көзқарасының) айырмасы неде?</summary><p>Темперамент психикалық әрекеттің мазмұнын емес, динамикасын сипаттайды: жылдамдығын, күшін, тұрақтылығын. Ол мақсатқа, түрткіге қарамай кез келген істе бірдей көрінеді және биологиялық негізі болғандықтан тұрақты келеді.</p></details>
+    <details><summary>Холерик пен сангвиниктің ұқсастығы мен айырмасы қандай?</summary><p>Екеуінің де сезімі тез туады, қимылы шапшаң, белсенді, экстраверт. Бірақ холериктің сезімі күшті, реактивтілігі белсенділігінен басым, сондықтан ол ұстамсыз әрі қызба. Сангвиниктің сезімі әлсіз, тез ауысады, реактивтілігі мен белсенділігі теңдей.</p></details>
+    <details><summary>Неге «ең жақсы темперамент» деп айтуға болмайды?</summary><p>Әр темпераменттің құнды жақтары да, қалыптасуы мүмкін жағымсыз қасиеттері де бар. Қалыпты жағдайда іс нәтижесі темпераментке байланысты емес, айырма тек жұмыс тәсілінде.</p></details>
+    <details><summary>Адамдардың қанша бөлігі классикалық типке толық сай келеді?</summary><p>Төрттен бір бөлігінен аспайды. Шамамен жартысының темпераменті аралас, ал төрттен бірін ешбір типке жатқызу мүмкін емес.</p></details>
+  </div>
+  <p class="bridge">Төрт типтің атаулары қайдан шыққанын <a class="xref" href="#s02">2-тараудан</a> білесіз.</p>
+</section>
+<section class="ch" id="s02" data-part="II" data-title="Гуморалдық типология: Гиппократ пен Гален">
+  <header class="ch-head">
+    <p class="ch-kicker">II бөлім · Темперамент типологиялары</p>
+    <h2>Гуморалдық типология: Гиппократ пен Гален</h2>
+    <p class="lede">«Қаны қызу», «өті жарылды» деген сөздерді естіген шығарсыз. Адамның мінез-құлқын денедегі сұйықтықпен байланыстыру — өте көне түсінік. Темперамент туралы алғашқы ілім де осыдан басталды.</p>
+    <ul class="srcs"><li><button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 216 б.]</button></li><li><button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 555 б.]</button></li><li><button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 228–231 б.]</button></li><li><button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 235 б.]</button></li><li><button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 239 б.]</button></li></ul>
+  </header>
+  <nav class="toc-local"></nav>
+
+  <h3 id="s02-hippocrates">Гиппократ: төрт дене шырыны</h3>
+  <p>Темперамент туралы ілімнің негізін ежелгі грек дәрігері <b>Гиппократ</b> (б.з.д. V ғ.) қалады <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[1, 216 б.; 2, 555 б.]</button>. Ол адамдар денесіндегі төрт сұйықтықтың, яғни «дене шырынының» арақатынасы бойынша ерекшеленеді деп санады. Олар: <b>қан</b>, <b>шырыш</b> (слизь, кейде лимфа деп те аударылады), <b>сары өт</b> және <b>қара өт</b> (запыран) <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[1, 216 б.; 3, 229 б.]</button>.</p>
+  <p>Осы шырындардың арақатынасы грекше «красис» деп аталды, кейін оның орнына латынның <dfn>temperamentum</dfn> сөзі келді. Оның мағынасы — «бөліктердің дұрыс арақатынасы, тиісті өлшем» <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[2, 555 б.; 3, 228–229 б.]</button>.</p>
+
+  <h3 id="s02-galen">Гален: төрт типтің атаулары</h3>
+  <p>Гиппократтың ілімін Рим дәрігері <b>Клавдий Гален</b> (шамамен 130–200 жж.) жалғастырды. Ол темперамент типін денеде бір шырынның басым болуымен байланыстырды. Алдымен 13 тип бөліп, кейін оларды төртке түйіндеді <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 555 б.]</button>. Бұл атаулар осы күнге дейін қолданылады <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 216 б.]</button>:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Басым шырын</th><th>Түбірі</th><th>Тип</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Басым шырын">Қан</td><td data-l="Түбірі">лат. <i>sanguis</i> — қан</td><td data-l="Тип"><b>Сангвиник</b></td></tr>
+      <tr><td data-l="Басым шырын">Шырыш</td><td data-l="Түбірі">гр. <i>phlegma</i> — шырыш, қақырық</td><td data-l="Тип"><b>Флегматик</b></td></tr>
+      <tr><td data-l="Басым шырын">Сары өт</td><td data-l="Түбірі">гр. <i>chole</i> — өт</td><td data-l="Тип"><b>Холерик</b></td></tr>
+      <tr><td data-l="Басым шырын">Қара өт (запыран)</td><td data-l="Түбірі">гр. <i>melaina chole</i> — қара өт</td><td data-l="Тип"><b>Меланхолик</b></td></tr>
+    </tbody>
+  </table></div>
+  <aside class="note diff"><p class="note-h">Дереккөздер не дейді?</p><p>Төрт типті атаған кім деген сұраққа кітаптар әртүрлі жауап береді. Екі оқулықта атауларды Гален берген делінеді <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[1, 216 б.; 2, 555 б.]</button>. Үшіншісінде атауларды Гиппократтың өзі ұсынған, ал Гален төрт типтің алғашқы толық сипаттамасын жасаған деп жазылған <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 229 б.]</button>. Емтиханда екі есімді де атап, Гиппократ — ілімнің негізін салушы, Гален — оны жүйелеуші деп айтқан дұрыс.</p></aside>
+
+  <div class="demo" data-demo="s02_humors"></div>
+
+  <h3 id="s02-portrait">Гален сипаттаған төрт тип</h3>
+  <p>Гален төрт типке берген сипаттама осы күнге дейін жеткен <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 229–230 б.]</button>:</p>
+  <ul class="steps">
+    <li><b>Сангвиник</b> — көңілді, жігерлі, жүзі мен қимылы мәнерлі, әзілқой. Тез тұтанады, бірақ тез суынады. Жаңа адамдармен оңай тіл табысады. Көп уәде береді, бірақ бәрін орындай бермейді. Ауыр жұмыстан тез шаршайды.</li>
+    <li><b>Холерик</b> — қызба, ұстамсыз. Қимылы шапшаң, тез қозады, бірақ баяу басылады.</li>
+    <li><b>Флегматик</b> — сабырлы, салқынқанды, шыдамды. Бәрін баяу істейді, оны сабырынан айыру қиын.</li>
+    <li><b>Меланхолик</b> — ішкі өмірі күрделі, өзіне қатысты нәрсенің бәрін жүрегіне жақын алады. Мазасыз, жаны нәзік, сезімтал, ауыр әрі ұзақ жүктемеге шыдамайды. Көңіл-күйі көбіне күңгірт.</li>
+  </ul>
+  <aside class="note prof"><p class="note-h">Түсініктеме</p><p>Бұл сипаттамаларда темперамент пен мінез араласып кеткен. Мысалы, «көп уәде беріп, орындамау» — темперамент емес, мінез белгісі. Ертеде бұл екі ұғымды ажыратпаған <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 229 б.]</button>. Мінез туралы 14-дәрісте толығырақ айтылады.</p></aside>
+
+  <h3 id="s02-fate">Ілім кейін қалай дамыды</h3>
+  <p>Гиппократ пен Галеннің типологиясы XVIII ғасырға дейін өзгермей сақталды. Кейін неміс философы И. Кант тағы бір бөлініс ұсынды: <b>сезім темпераменті</b> (сезім ақылдан басым, адам көбіне іштей толғанады) және <b>әрекет темпераменті</b> (адам қиын жағдайда толғанудан гөрі әрекет етуді таңдайды) <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 230 б.]</button>.</p>
+  <p>Темпераментті денедегі сұйықтықпен байланыстыратын теориялар <dfn>гуморалдық</dfn> деп аталады (лат. <i>humor</i> — сұйықтық). Олар темперамент негізі туралы ең көне түсінікке жатады <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 239 б.]</button>. Денедегі шырындар темпераментті анықтайды деген идеяны ғылым бүгін мойындамайды. XX ғасырдың басында ғалымдардың көбі бұл түсінікті ескірген деп санады <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 231 б.]</button>. Бірақ ілімнің екі бөлігі сақталды: темпераменттің <b>төрт типке бөлінуі</b> және сол типтердің <b>атаулары</b> <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 235 б.]</button>. Темпераменттің табиғи негізін кейінгі ғалымдар басқа жерден іздеді: алдымен дененің бітімінен (<a class="xref" href="#s03">3-тарау</a>), кейін жүйке жүйесінен (<a class="xref" href="#s04">4-тарау</a>).</p>
+
+  <div class="recap"><p class="recap-h">Негізгі түйіндер</p><ul>
+    <li>Темперамент туралы ілімнің негізін салған — Гиппократ (б.з.д. V ғ.). Оның пікірінше, адамдар төрт дене шырынының (қан, шырыш, сары өт, қара өт) арақатынасы бойынша ерекшеленеді.</li>
+    <li>«Темперамент» сөзі латынның <i>temperamentum</i> — «тиісті арақатынас» деген сөзінен шыққан.</li>
+    <li>Гален типті бір шырынның басым болуымен байланыстырды: қан — сангвиник, шырыш — флегматик, сары өт — холерик, қара өт — меланхолик.</li>
+    <li>Гуморалдық түсініктің өзі ескірді, бірақ төрт тип пен олардың атаулары бүгінге дейін қолданылады.</li>
+  </ul></div>
+  <div class="check"><p class="check-h">Өзін-өзі тексеру</p>
+    <details><summary>Гиппократтың іліміндегі төрт дене шырынын атаңыз.</summary><p>Қан, шырыш (слизь, лимфа), сары өт және қара өт (запыран).</p></details>
+    <details><summary>«Меланхолик» сөзі қалай пайда болған?</summary><p>Грекше <i>melaina chole</i> — «қара өт». Гален бойынша, денеде қара өт басым адам — меланхолик.</p></details>
+    <details><summary>Гиппократ пен Галеннің үлесін қалай ажыратамыз?</summary><p>Гиппократ темпераментті төрт дене шырынының арақатынасымен түсіндіріп, ілімнің негізін салды. Гален оны жалғастырып, типті бір шырынның басым болуымен байланыстырды, төрт типке жүйелеп, сипаттама берді.</p></details>
+    <details><summary>Гуморалдық ілімнен бүгінге не сақталды?</summary><p>Түсініктің өзі (шырын темпераментті анықтайды деген) ескірді. Бірақ төрт типке бөлу және сангвиник, холерик, флегматик, меланхолик деген атаулар сақталды.</p></details>
+  </div>
+  <p class="bridge">XX ғасырдың басында ғалымдар темпераментті дене шырынымен емес, дененің бітімімен байланыстыра бастады. Бұл — <a class="xref" href="#s03">3-тараудың</a> тақырыбы.</p>
+</section>
+<section class="ch" id="s03" data-part="II" data-title="Конституциялық типология: Кречмер мен Шелдон">
+  <header class="ch-head">
+    <p class="ch-kicker">II бөлім · Темперамент типологиялары</p>
+    <h2>Конституциялық типология: Кречмер мен Шелдон</h2>
+    <p class="lede">«Толық адам ақкөңіл болады», «арық адам ашушаң» деген сөздерді жиі естиміз. XX ғасырдың бірінші жартысында екі ғалым осы күнделікті байқауды ғылыми теорияға айналдыруға тырысты.</p>
+    <ul class="srcs"><li><button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 216–217 б.]</button></li><li><button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 555–558 б.]</button></li><li><button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 232–233 б.]</button></li><li><button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 239–240 б.]</button></li></ul>
+  </header>
+  <nav class="toc-local"></nav>
+
+  <h3 id="s03-idea">Негізгі идея</h3>
+  <p>Ғалымдар адамдардың мінез-құлқындағы айырма дене бітімі мен физиологиясындағы айырмаға сай келетінін байқады. Осыдан темпераментті тума қасиет деп санап, оны дененің құрылымымен байланыстыратын теориялар туды <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 555–556 б.]</button>. Мұндай теориялар <dfn>конституциялық типология</dfn><span class="orig">орыс. конституциональная типология</span> деп аталады. «Конституция» бұл жерде анатомиялық термин: адам денесінің жалпы құрылысы <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 232 б.]</button>.</p>
+
+  <h3 id="s03-kretschmer">Э. Кречмердің типологиясы</h3>
+  <p>Неміс психиатры <b>Эрнст Кречмер</b> 1921 жылы «Дене құрылысы және мінез» деген еңбегін жариялады. Оның басты ойы: дене бітімі белгілі бір типке жататын адамның психикалық ерекшеліктері де белгілі бір түрде болады <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 556 б.]</button>. Кречмер адамдардың дене мүшелерін көп өлшеп, төрт конституциялық типті бөлді <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 556 б.; 1, 216–217 б.]</button>:</p>
+  <ul class="steps">
+    <li><b>Лептосоматик</b> (астеник) — бойшаң, нәзік денелі, кеуде қуысы тар әрі жазық, иығы тар, қол-аяғы ұзын әрі арық.</li>
+    <li><b>Пикник</b> — толық, бойы аласа не орташа, қарны үлкен, басы домалақ, мойны қысқа.</li>
+    <li><b>Атлетик</b> — бұлшықеті жақсы дамыған, денесі мығым, бойы ұзын не орташа, иығы кең, жамбасы тар.</li>
+    <li><b>Диспластик</b> — дене бітімі қисынсыз, мүшелерінің арақатынасы бұзылған (мысалы, шектен тыс ұзын бой).</li>
+  </ul>
+  <p>Кречмер үш дене типінің әрқайсысына бір темперамент типін сай келтірді <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 556–557 б.; 1, 217 б.]</button>:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Дене бітімі</th><th>Темперамент</th><th>Сипаттамасы</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Дене бітімі">Лептосоматик (астеник)</td><td data-l="Темперамент"><b>Шизотимик</b></td><td data-l="Сипаттамасы">Тұйық, көңіл-күйі құбылмалы, қыңыр, көзқарасы мен ұстанымын өзгертуге бейім емес, ортаға қиын бейімделеді</td></tr>
+      <tr><td data-l="Дене бітімі">Атлетик</td><td data-l="Темперамент"><b>Иксотимик</b></td><td data-l="Сипаттамасы">Сабырлы, тез әсерленбейді, ым-ишарасы ұстамды, ойлауы аса икемді емес, көбіне ұсақшыл</td></tr>
+      <tr><td data-l="Дене бітімі">Пикник</td><td data-l="Темперамент"><b>Циклотимик</b></td><td data-l="Сипаттамасы">Эмоциясы қуаныш пен мұңның арасында ауытқиды, адамдармен оңай тіл табысады, көзқарасы шынайы</td></tr>
+    </tbody>
+  </table></div>
+  <p>Кречмер психиатр болғандықтан, темпераментті ауруды анықтау үшін зерттеді. Оның пікірінше, шизотимдік және циклотимдік белгілер сау адамда әлсіз, ал науқаста айқын көрінеді. Айқын шизотимдік белгілер шизофренияға, циклотимдік белгілер маниакальды-депрессиялық психозға жақын <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 232 б.]</button>.</p>
+
+  <div class="demo" data-demo="s03_kretschmer"></div>
+
+  <h3 id="s03-sheldon">У. Шелдонның типологиясы</h3>
+  <p>Кречмердің теориясы Еуропада кең тарады, ал АҚШ-та 40-жылдары <b>Уильям Шелдонның</b> теориясы танымал болды. Шелдон дене мен темперамент бір-бірімен тығыз байланысты деп есептеді: дененің құрылымы темпераментті анықтайды, ал темперамент — соның функциясы <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 557 б.]</button>. Дене типтерін атағанда ол эмбриологияның терминдерін алды: адамның ағзасы үш ұрық жапырақшасынан дамиды <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 557 б.; 1, 217 б.]</button>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Дене типі</th><th>Дене бітімі</th><th>Темперамент</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Дене типі"><b>Эндоморф</b> (эндодермадан негізінен ішкі ағзалар түзіледі)</td><td data-l="Дене бітімі">Денесі салыңқы, май ұлпасы көп</td><td data-l="Темперамент"><b>Висцеротония</b> (лат. <i>viscera</i> — ішкі ағзалар)</td></tr>
+      <tr><td data-l="Дене типі"><b>Мезоморф</b> (мезодермадан бұлшықет түзіледі)</td><td data-l="Дене бітімі">Денесі сымбатты әрі мығым, күші көп</td><td data-l="Темперамент"><b>Соматотония</b> (гр. <i>soma</i> — дене)</td></tr>
+      <tr><td data-l="Дене типі"><b>Эктоморф</b> (эктодермадан тері мен жүйке ұлпасы түзіледі)</td><td data-l="Дене бітімі">Нәзік, кеуде қуысы жазық, қол-аяғы ұзын әрі жіңішке, бұлшықеті әлсіз</td><td data-l="Темперамент"><b>Церебротония</b> (лат. <i>cerebrum</i> — ми)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Шелдон бойынша, әр адамда үш топтың да қасиеті бар, айырма тек қайсысының басым екенінде <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 557 б.]</button>. Әр темпераменттің белгілері <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 558 б.]</button>:</p>
+  <ul class="steps">
+    <li><b>Висцеротоник</b> — жайлылықты, тамақты, көпшілікті жақсы көреді. Реакциясы баяу, эмоциясы бірқалыпты, шыдамды, ұйқысы жақсы. Қиын сәтте адамдарға жүгінеді, отбасы мен балаға бағытталған.</li>
+    <li><b>Соматотоник</b> — жігерлі, қимылды жақсы көреді, басқаларға үстемдік етуге, тәуекелге бейім. Батыл, кейде агрессивті, дауысы қатты. Қиын сәтте әрекетке ұмтылады.</li>
+    <li><b>Церебротоник</b> — оңашалықты жақсы көреді, ойға беріледі, сезімін жасырады. Реакциясы шапшаң, ауырсынуға тым сезімтал, ұйқысы нашар. Адамдармен араласудан қашады, қиын сәтте жалғыз қалғысы келеді.</li>
+  </ul>
+
+  <div class="demo" data-demo="s03_sheldon"></div>
+
+  <h3 id="s03-critique">Конституциялық теорияларды сынау</h3>
+  <p>Қазіргі психологияда конституциялық теориялардың көбі қатаң сынға ұшырады. Басты кемшілігі: олар адамның психикалық қасиеттерінің қалыптасуындағы қоршаған орта мен әлеуметтік жағдайдың маңызын жете бағаламайды <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 557 б.; 1, 217 б.]</button>. Мысалы, тамаққа әуестік, көпшілдік не мейірімділік дененің құрылысы сияқты тұқым қуалайтын белгі емес. Олардың анатомиялық-физиологиялық негізі болса да, бұл қасиеттер тәрбие мен әлеуметтік ортада ғана қалыптасады <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 217 б.]</button>.</p>
+  <p>Екінші кемшілігі: Кречмер сипаттаған қасиеттердің көбі темпераментке емес, мінезге жатады <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 233 б.]</button>. Тұйықтық, қыңырлық, ұсақшылдық — мінездің белгілері.</p>
+  <aside class="note prof"><p class="note-h">Түсініктеме</p><p>Гуморалдық және конституциялық теориялардың ортақ қателігі бар: екеуі де темпераментті ағзаның бір ғана ерекшелігімен (сұйықтықпен не дене бітімімен) түсіндіреді. Ал психикалық әрекеттің жылдамдығы мен күшін басқаратын — жүйке жүйесі. Сондықтан ғалымдардың назары кейін соған ауды <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[2, 557 б.; 3, 240 б.]</button>.</p></aside>
+
+  <div class="recap"><p class="recap-h">Негізгі түйіндер</p><ul>
+    <li>Конституциялық типология темпераментті дене бітімімен байланыстырады.</li>
+    <li>Кречмер төрт дене типін (лептосоматик, пикник, атлетик, диспластик) және үш темпераментті бөлді: шизотимик — лептосоматик, иксотимик — атлетик, циклотимик — пикник.</li>
+    <li>Шелдон үш дене типін бөлді: эндоморф — висцеротония, мезоморф — соматотония, эктоморф — церебротония. Әр адамда үшеуі де бар, айырма тек басымдығында.</li>
+    <li>Бұл теориялар қоршаған орта мен тәрбиенің маңызын жете бағаламағаны үшін сынға ұшырады. Кречмер сипаттаған белгілердің көбі мінезге жатады.</li>
+  </ul></div>
+  <div class="check"><p class="check-h">Өзін-өзі тексеру</p>
+    <details><summary>Кречмердің төрт конституциялық типін атап, біреуін сипаттаңыз.</summary><p>Лептосоматик, пикник, атлетик, диспластик. Мысалы, пикник — толық, бойы аласа не орташа, қарны үлкен, басы домалақ, мойны қысқа.</p></details>
+    <details><summary>Кречмер бойынша циклотимик қандай адам?</summary><p>Пикник дене бітімді, эмоциясы қуаныш пен мұңның арасында ауытқиды, адамдармен оңай тіл табысады, көзқарасы шынайы.</p></details>
+    <details><summary>Шелдон дене типтерін неге эндо-, мезо-, эктоморф деп атады?</summary><p>Ол эмбриологияның терминдерін алды: эндодермадан ішкі ағзалар, мезодермадан бұлшықет, эктодермадан тері мен жүйке ұлпасы дамиды. Қай ұрық жапырақшасынан дамыған ұлпа басым болса, дене типі соған қарай аталады.</p></details>
+    <details><summary>Конституциялық теориялардың басты кемшілігі неде?</summary><p>Олар психикалық қасиеттердің қалыптасуындағы қоршаған орта мен әлеуметтік жағдайдың, тәрбиенің маңызын жете бағаламайды. Сонымен бірге олар темпераментті мінезбен шатастырады.</p></details>
+  </div>
+  <p class="bridge">Темпераменттің табиғи негізін ең маңызды деп саналатын зерттеу — Павловтың жүйке жүйесінің қасиеттері туралы ілімі. Бұл — <a class="xref" href="#s04">4-тараудың</a> тақырыбы.</p>
+</section>
+<section class="ch" id="s04" data-part="II" data-title="Павловтың ЖЖЖ типтері туралы ілімі">
+  <header class="ch-head">
+    <p class="ch-kicker">II бөлім · Темперамент типологиялары</p>
+    <h2>Павловтың жоғары жүйке қызметі типтері туралы ілімі</h2>
+    <p class="lede">Павлов темпераментті зерттеймін деп мақсат қоймаған. Ол иттерде шартты рефлекстің қалай түзілетінін зерттеді. Иттерде шартты рефлекс әртүрлі жылдамдықпен және дәлдікпен түзіліп, әртүрлі сөнді. Осы айырманың себебін іздеу темпераменттің физиологиялық негізін ашуға әкелді.</p>
+    <ul class="srcs"><li><button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 218–219 б.]</button></li><li><button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 222–223 б.]</button></li><li><button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 557 б.]</button></li><li><button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 560–565 б.]</button></li><li><button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 236 б.]</button></li><li><button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 239–240 б.]</button></li></ul>
+  </header>
+  <nav class="toc-local"></nav>
+
+  <h3 id="s04-start">Зерттеудің басталуы</h3>
+  <p>И. П. Павлов иттерде шартты рефлекстің түзілуін зерттеп жүріп, олардың мінез-құлқындағы дара айырмашылықтарға назар аударды. Айырма ең алдымен шартты рефлекстің қаншалықты тез және дәл түзілетінінен, қалай сөнетінінен көрінді. Павлов бұл айырманы тек эксперимент жағдайларымен түсіндіруге болмайды, оның негізінде жүйке процестерінің тұрақты қасиеттері жатыр деген болжам жасады <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 560–561 б.; 1, 218 б.]</button>.</p>
+  <p>Жүйке жүйесіндегі екі негізгі процесс — <dfn>қозу</dfn> мен <dfn>тежелу</dfn>. Павлов олардың үш қасиетін бөлді: <b>күші</b>, <b>тепе-теңдігі</b> және <b>қозғалмалылығы</b> <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013; Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[1, 218 б.; 2, 561 б.]</button>.</p>
+
+  <h3 id="s04-props">Жүйке жүйесінің үш қасиеті</h3>
+  <div class="def"><p class="def-term">Күші</p><p>Павлов қозу күші мен тежелу күшін бір-біріне тәуелсіз екі қасиет деп санады. <b>Қозу күші</b> — жүйке жасушасының жұмысқа қабілеті, төзімділігі. Күшті жүйке жүйесі ұзақ не қысқа, бірақ күшті қозуға шыдайды, тежелу күйіне өтіп кетпейді. <b>Тежелу күші</b> тежегіш шартты реакциялардың (сөну, дифференциация) түзілуінен көрінеді <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 561 б.; 1, 218 б.]</button>.</p></div>
+  <div class="def"><p class="def-term">Тепе-теңдігі</p><p>Қозу мен тежелудің күш жағынан бір-біріне сай келуі. Бір процесс екіншісінен күшті болса, адам теңгерімсіз болады <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 561 б.]</button>. Тепе-теңдіктен адамның ұстамдылығы, байсалдылығы, ал теңгерімсіздіктен ұстамсыздығы туады <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 218 б.]</button>.</p></div>
+  <div class="def"><p class="def-term">Қозғалмалылығы</p><p>Бір жүйке процесінің екіншісіне ауысу жылдамдығы. Ол адамның өзгерген жағдайға сай мінез-құлқын өзгерте алуынан көрінеді: бір әрекеттен екіншісіне, енжарлықтан белсенділікке және керісінше қаншалықты тез өтеді. Қозғалмалылыққа қарама-қарсы қасиет — <b>инерттілік</b>: бір процестен екіншісіне өтуге уақыт пен күш неғұрлым көп керек болса, жүйке жүйесі соғұрлым инертті <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 561 б.; 1, 218 б.]</button>.</p></div>
+
+  <h3 id="s04-types">Төрт тип</h3>
+  <p>Үш қасиеттің белгілі бір үйлесімі <dfn>жүйке жүйесінің типін</dfn>, яғни <dfn>жоғары жүйке қызметінің типін</dfn><span class="orig">орыс. тип высшей нервной деятельности</span> құрайды. Павлов жүйке жүйесінің төрт негізгі типін бөлді. Олар саны жағынан да, сипаты жағынан да Гиппократтың төрт темпераментіне сай келеді <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 561 б.; 1, 218 б.]</button>. Типтер үш сатыда ажыратылады <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 561 б.]</button>:</p>
+  <ol class="steps">
+    <li>Жүйке процестерінің күші бойынша — <b>күшті</b> және <b>әлсіз</b> типтер.</li>
+    <li>Күшті типтер — <b>теңдей</b> және <b>теңгерімсіз</b> (қозуы тежелуінен басым).</li>
+    <li>Күшті әрі теңдей типтер — <b>қозғалмалы</b> және <b>инертті</b>.</li>
+  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th>Жүйке жүйесінің типі</th><th>Темперамент</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Жүйке жүйесінің типі">Күшті, теңдей, қозғалмалы</td><td data-l="Темперамент"><b>Сангвиник</b></td></tr>
+      <tr><td data-l="Жүйке жүйесінің типі">Күшті, теңдей, инертті</td><td data-l="Темперамент"><b>Флегматик</b></td></tr>
+      <tr><td data-l="Жүйке жүйесінің типі">Күшті, теңгерімсіз, қозуы басым</td><td data-l="Темперамент"><b>Холерик</b></td></tr>
+      <tr><td data-l="Жүйке жүйесінің типі">Әлсіз</td><td data-l="Темперамент"><b>Меланхолик</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Дереккөздер: <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 561 б.; 1, 219 б.]</button>.</p>
+
+  <div class="demo" data-demo="s04_builder"></div>
+
+  <p>Павловтың түсінігінде жүйке жүйесінің типі туа беріледі, тәрбие мен ортаның әсерінен аз өзгереді. Жүйке жүйесінің қасиеттері темпераменттің <b>физиологиялық негізі</b>, ал темперамент — жүйке жүйесі типінің психикада көрінуі <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 561–562 б.; 1, 219 б.]</button>.</p>
+  <aside class="note prof"><p class="note-h">Түсініктеме</p><p>Павлов типтердің бәрін тең бағалаған жоқ. Ол күш пен тепе-теңдікті жүйке жүйесінің жағымды қасиеттері, ал әлсіздік пен теңгерімсіздікті жағымсыз қасиеттері деп санады. Сондықтан сангвиник пен флегматикті холерик пен меланхоликтен жоғары қойды <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 236 б.]</button>. Қазіргі психология бұл пікірді қолдамайды: әр темпераменттің өз артықшылығы бар (<a class="xref" href="#s01-good">1-тарау</a>).</p></aside>
+
+  <h3 id="s04-after">Павловтан кейін: шәкірттері және сын</h3>
+  <p>Павловтың типологиясы көптеген зерттеуге бастама болды. 1950-жылдары алдымен Б. М. Теплов, кейін В. Д. Небылицын ересек адамдардың жүйке жүйесін зертханада зерттеді. Олар адамның жүйке жүйесін зерттейтін көп әдіс жасап, екі жаңа қасиет ашты <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 562 б.; 1, 219 б.]</button>:</p>
+  <ul class="steps">
+    <li><b>Лабильдік</b> — жүйке процесінің қаншалықты тез пайда болып, тез тоқтайтыны.</li>
+    <li><b>Динамикалылық</b> — қоздырғыш (оң) және тежегіш шартты рефлекстердің қаншалықты оңай әрі тез түзілетіні.</li>
+  </ul>
+  <p>Павлов пен шәкірттерінің зерттеулері темпераменттің физиологиялық негізін түсінуге ең маңызды үлес деп бағаланады <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016; Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[2, 557 б.; 1, 217 б.]</button>. Дегенмен кейінгі зерттеулер Павловтың түсінігінің шектеулі екенін де көрсетті. Адамның жүйке жүйесінің қасиеттері Павлов ойлағаннан көп болып шықты. Олар бүкіл жүйке жүйесіне бірдей емес, ми мен жүйке жүйесінің әр бөлігінде әртүрлі болуы мүмкін <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 239 б.]</button>. Сондықтан ғалымдар жүйке жүйесінің типіне, әсіресе «төрт» деген санға бұрынғыдай көп мән бермейді <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 562 б.]</button>.</p>
+  <p>Бұдан бөлек, Павлов адамның бүкіл мінез-құлқын жануарлардікі сияқты физиологиямен түсіндіруге болады деп есептеді. Бұл пікір дұрыс емес: адамның мінез-құлқы тек туа біткен қасиеттерге емес, әлеуметтік жағдай мен тәрбиеге де байланысты <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 562 б.]</button>. Темпераментке жүйке жүйесімен бірге ішкі секреция бездері де әсер етеді деген пікір де айтылды <button type="button" class="ref" data-t="Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021">[3, 240 б.]</button>.</p>
+
+  <h3 id="s04-activity">Темперамент және іс-әрекет</h3>
+  <p>Жүйке жүйесінің типі, әсіресе жүйке процестерінің күші мен қозғалмалылығы, адамның жұмыс стилін қалыптастырады <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 564 б.]</button>. Мысалы, қозуы басым адамдар жұмыстың басында белсенді болады, бірақ көп қателеседі. Кейін өз стилін тауып, қатесі азаяды. Тежелуі басым адамдар басында баяу, өнімсіз жұмыс істейді, бірақ өз тәсілін тапқан соң өнімділігі күрт өседі <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 564–565 б.]</button>.</p>
+  <p>Тіпті әлсіз жүйке жүйесінің де өз артықшылығы бар. Ондай адамдар сезімтал, сыртқы әсерге тез жауап береді, сондықтан қысқа қашықтыққа жүгіретін мықты спортшылардың көбінде жүйке жүйесі әлсіз болып шыққан. Ал ауыр эмоциялық жүктемемен жұмыс істейтін спортшылардың, мысалы, штангашылардың көбінде жүйке жүйесі күшті <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 565 б.]</button>. Темпераментті өзгертуге тырысудың қажеті жоқ. Дұрысы — жұмысты ұйымдастырғанда оны ескеру <button type="button" class="ref" data-t="Маклаков А. Г. Общая психология. СПб.: Питер, 2016">[2, 565 б.]</button>.</p>
+  <p>Мұғалімге темпераментті ескеру бойынша бірнеше кеңес <button type="button" class="ref" data-t="Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013">[1, 223 б.]</button>:</p>
+  <ul class="steps">
+    <li><b>Холерик</b> — ісін жиі тексерген жөн. Оған дауыс көтеруге, жекіруге болмайды, әр қылығы әділ бағалануы керек.</li>
+    <li><b>Сангвиник</b> — оны үнемі жаңа, қызықты, зейін мен күш жұмсауды талап ететін іске тартып отыру керек.</li>
+    <li><b>Флегматик</b> — оны бір істен екінші іске жиі ауыстыра бермеген дұрыс.</li>
+    <li><b>Меланхолик</b> — дөрекі сөз, дауыс көтеру, тіпті әзілдің өзі орынсыз. Қатесі туралы оңаша сөйлескен, кішкене табысы үшін мақтаған жөн.</li>
+  </ul>
+
+  <div class="recap"><p class="recap-h">Негізгі түйіндер</p><ul>
+    <li>Павлов жүйке процестерінің (қозу мен тежелудің) үш қасиетін бөлді: күші, тепе-теңдігі, қозғалмалылығы.</li>
+    <li>Олардың үйлесімі жүйке жүйесінің типін құрайды: күшті, теңдей, қозғалмалы — сангвиник; күшті, теңдей, инертті — флегматик; күшті, теңгерімсіз — холерик; әлсіз — меланхолик.</li>
+    <li>Жүйке жүйесінің типі — темпераменттің физиологиялық негізі, ал темперамент — оның психикада көрінуі.</li>
+    <li>Теплов пен Небылицын тағы екі қасиет ашты: лабильдік және динамикалылық.</li>
+    <li>Адамның мінез-құлқын тек физиологиямен түсіндіруге болмайды. Темперамент жұмыс нәтижесіне емес, жұмыс стиліне әсер етеді.</li>
+  </ul></div>
+  <div class="check"><p class="check-h">Өзін-өзі тексеру</p>
+    <details><summary>Павлов жүйке процестерінің қандай қасиеттерін бөлді?</summary><p>Қозу мен тежелудің күші (екеуі тәуелсіз), тепе-теңдігі және қозғалмалылығы.</p></details>
+    <details><summary>Қозғалмалылық пен инерттіліктің айырмасы неде?</summary><p>Қозғалмалылық — бір жүйке процесінің екіншісіне тез ауысуы, адамның өзгерген жағдайға тез бейімделуі. Инерттілік — керісінше: бір процестен екіншісіне өтуге көп уақыт пен күш керек.</p></details>
+    <details><summary>Холерик пен меланхоликтің жүйке жүйесі қалай ерекшеленеді?</summary><p>Холериктің жүйке жүйесі күшті, бірақ теңгерімсіз: қозуы тежелуінен басым. Меланхоликтің жүйке жүйесі әлсіз.</p></details>
+    <details><summary>Павловтың іліміне қандай сын айтылды?</summary><p>Жүйке жүйесінің қасиеттері Павлов ойлағаннан көп болып шықты және жүйке жүйесінің әр бөлігінде әртүрлі. Сонымен бірге адамның мінез-құлқы тек физиологияға емес, әлеуметтік жағдай мен тәрбиеге де байланысты.</p></details>
+  </div>
+  <p class="bridge">Темпераментпен тығыз байланысты, бірақ одан өзгеше тұлға қасиеті — мінез. Ол 14-дәрістің тақырыбы.</p>
+</section>
+<section class="ch" id="s05" data-part="VI" data-title="Терминдер сөздігі">
+  <header class="ch-head">
+    <p class="ch-kicker">Қосымша</p>
+    <h2>Терминдер сөздігі</h2>
+    <p class="lede">Барлық тараулардағы негізгі ұғымдар, орысша және ағылшынша баламасымен. Сілтемені бассаңыз, тарауға өтесіз.</p>
+  </header>
+  <div id="gloss"></div>
+</section>
+  </main>
+</div>
+<script>window.GLOSS=[{"kk": "Темперамент", "ru": "темперамент", "en": "temperament", "def": "Адамның психикалық әрекетінің динамикасын (қарқынын, күшін, тұрақтылығын) айқындайтын дара қасиеттерінің жиынтығы [1, 215 б.].", "ch": "s01"}, {"kk": "Белсенділік", "ru": "активность", "en": "activity", "def": "Темпераменттің құрамдас бөлігі: адамның әрекетінің қарқындылығы, шапшаңдығы не баяулығы, кедергіні жеңуге жұмсайтын күші [2, 553–554 б.; 1, 220 б.].", "ch": "s01"}, {"kk": "Эмоциялылық", "ru": "эмоциональность", "en": "emotionality", "def": "Темпераменттің құрамдас бөлігі: сезімнің қаншалықты тез пайда болып, қаншалықты күшті және ұзақ болатыны [2, 553–554 б.].", "ch": "s01"}, {"kk": "Реактивтілік", "ru": "реактивность", "en": "reactivity", "def": "Бірдей күші бар сыртқы не ішкі әсерге адамның еріксіз жауап беру дәрежесі [1, 220 б.].", "ch": "s01"}, {"kk": "Экстраверсия — интроверсия", "ru": "экстраверсия — интроверсия", "en": "extraversion — introversion", "def": "Адамның әрекеті сыртқы әсерге (экстраверсия) немесе ішкі ой, бейне, өткен мен болашаққа (интроверсия) байланысты болуы [1, 220 б.; 2, 563 б.].", "ch": "s01"}, {"kk": "Сангвиник", "ru": "сангвиник", "en": "sanguine", "def": "Күшті, теңдей, қозғалмалы жүйке жүйесі бар тип: шапшаң, көпшіл, жаңа жағдайға тез бейімделеді, сезімі тез туып, тез ауысады [1, 220–221 б.; 2, 561, 563 б.].", "ch": "s01"}, {"kk": "Холерик", "ru": "холерик", "en": "choleric", "def": "Күшті, теңгерімсіз, қозуы басым жүйке жүйесі бар тип: белсенді, қызба, ұстамсыз, сезімі күшті [1, 221 б.; 2, 561, 563 б.].", "ch": "s01"}, {"kk": "Флегматик", "ru": "флегматик", "en": "phlegmatic", "def": "Күшті, теңдей, инертті жүйке жүйесі бар тип: сабырлы, шыдамды, баяу, жаңа жағдайға қиын бейімделеді [1, 221 б.; 2, 561, 563–564 б.].", "ch": "s01"}, {"kk": "Меланхолик", "ru": "меланхолик", "en": "melancholic", "def": "Әлсіз жүйке жүйесі бар тип: өте сезімтал, өкпешіл, тез шаршайды, өзіне сенімсіз [1, 221 б.; 2, 561, 564 б.].", "ch": "s01"}, {"kk": "Гуморалдық теория", "ru": "гуморальная теория", "en": "humoral theory", "def": "Темпераментті денедегі сұйықтықтардың (дене шырындарының) арақатынасымен түсіндіретін ең көне теориялар [3, 239 б.].", "ch": "s02"}, {"kk": "Дене шырындары", "ru": "соки организма", "en": "bodily humours", "def": "Гиппократ бойынша адамдарды ерекшелейтін төрт сұйықтық: қан, шырыш, сары өт, қара өт [1, 216 б.; 2, 555 б.].", "ch": "s02"}, {"kk": "Конституциялық типология", "ru": "конституциональная типология", "en": "constitutional typology", "def": "Темпераментті дене бітімімен байланыстыратын теориялар (Кречмер, Шелдон) [2, 556 б.].", "ch": "s03"}, {"kk": "Лептосоматик", "ru": "лептосоматик (астеник)", "en": "leptosome", "def": "Кречмер бойынша бойшаң, нәзік, иығы тар, қол-аяғы ұзын дене типі. Оған шизотимдік темперамент сай келеді [2, 556 б.].", "ch": "s03"}, {"kk": "Пикник", "ru": "пикник", "en": "pyknic", "def": "Кречмер бойынша толық, бойы аласа не орташа, басы домалақ, мойны қысқа дене типі. Оған циклотимдік темперамент сай келеді [2, 556–557 б.].", "ch": "s03"}, {"kk": "Атлетик", "ru": "атлетик", "en": "athletic", "def": "Кречмер бойынша бұлшықеті дамыған, иығы кең, жамбасы тар дене типі. Оған иксотимдік темперамент сай келеді [2, 556–557 б.].", "ch": "s03"}, {"kk": "Диспластик", "ru": "диспластик", "en": "dysplastic", "def": "Кречмер бойынша дене бітімі қисынсыз, мүшелерінің арақатынасы бұзылған тип [2, 556 б.].", "ch": "s03"}, {"kk": "Шизотимик", "ru": "шизотимик", "en": "schizothymic", "def": "Кречмер бойынша тұйық, көңіл-күйі құбылмалы, қыңыр, ортаға қиын бейімделетін темперамент [2, 556 б.].", "ch": "s03"}, {"kk": "Иксотимик", "ru": "иксотимик", "en": "ixothymic", "def": "Кречмер бойынша сабырлы, тез әсерленбейтін, ым-ишарасы ұстамды темперамент [2, 557 б.].", "ch": "s03"}, {"kk": "Циклотимик", "ru": "циклотимик", "en": "cyclothymic", "def": "Кречмер бойынша эмоциясы қуаныш пен мұңның арасында ауытқитын, адамдармен оңай араласатын темперамент [2, 557 б.].", "ch": "s03"}, {"kk": "Висцеротония", "ru": "висцеротония", "en": "viscerotonia", "def": "Шелдон бойынша эндоморфқа тән темперамент: жайлылыққа, тамаққа, көпшілікке әуестік, бірқалыпты эмоция [2, 557–558 б.].", "ch": "s03"}, {"kk": "Соматотония", "ru": "соматотония", "en": "somatotonia", "def": "Шелдон бойынша мезоморфқа тән темперамент: жігерлілік, батылдық, үстемдікке ұмтылу [2, 557–558 б.].", "ch": "s03"}, {"kk": "Церебротония", "ru": "церебротония", "en": "cerebrotonia", "def": "Шелдон бойынша эктоморфқа тән темперамент: оңашалыққа бейімділік, сезімін жасыру, жоғары сезімталдық [2, 557–558 б.].", "ch": "s03"}, {"kk": "Жүйке процестерінің күші", "ru": "сила нервных процессов", "en": "strength of nervous processes", "def": "Жүйке жасушасының жұмысқа қабілеті: күшті не ұзақ қозуға шыдап, тежелуге өтпеуі (қозу күші) және тежегіш реакциялардың түзілуі (тежелу күші) [2, 561 б.].", "ch": "s04"}, {"kk": "Тепе-теңдік", "ru": "уравновешенность", "en": "balance", "def": "Қозу мен тежелу процестерінің күш жағынан бір-біріне сай келуі [2, 561 б.; 1, 218 б.].", "ch": "s04"}, {"kk": "Қозғалмалылық", "ru": "подвижность", "en": "mobility", "def": "Бір жүйке процесінің екіншісіне ауысу жылдамдығы. Қарама-қарсы қасиеті — инерттілік [2, 561 б.; 1, 218 б.].", "ch": "s04"}, {"kk": "Жоғары жүйке қызметінің типі", "ru": "тип высшей нервной деятельности", "en": "type of higher nervous activity", "def": "Жүйке жүйесінің негізгі қасиеттерінің (күші, тепе-теңдігі, қозғалмалылығы) адамға тән үйлесімі. Темпераменттің физиологиялық негізі [2, 561–562 б.; 1, 218–219 б.].", "ch": "s04"}, {"kk": "Лабильдік", "ru": "лабильность", "en": "lability", "def": "Жүйке процестерінің пайда болу және тоқтау жылдамдығы. Теплов пен Небылицын ашқан қасиет [2, 562 б.].", "ch": "s04"}, {"kk": "Динамикалылық", "ru": "динамичность", "en": "dynamism", "def": "Оң және тежегіш шартты рефлекстердің түзілу жеңілдігі мен жылдамдығы [2, 562 б.; 1, 219 б.].", "ch": "s04"}];window.CASES={"s01": [{"q": "Екі аудармашы бір мәтінді бір уақытта, бірдей сапамен аударып шықты. Біреуі бірден жұмысқа кірісіп, соңына қарай қарқынын жоғалтты. Екіншісі баяу бастап, соңғы сағаттарда жылдамдады. Бұл айырманы қалай түсіндіруге болады?", "o": ["Біріншісінің қабілеті төмен, сондықтан соңына қарай шаршады", "Темперамент нәтижеге емес, оған жету тәсіліне әсер етеді", "Екінші аудармашының ерік күші күштірек", "Екеуінің темпераменті бірдей, айырма кездейсоқ"], "a": 1, "ex": "Қалыпты жағдайда іс нәтижесі темпераментке байланысты емес, айырма жұмыс динамикасында: сангвиник тез бастап, соңында жалығады, меланхолик баяу бастап, кейін қарқын алады."}, {"q": "Психолог студентке: «Сенің темпераментің сенің қандай мамандыққа қабілетті екеніңді анықтайды» деді. Бұл пікір туралы не айтуға болады?", "o": ["Холериктер ғана басшы бола алады", "Темперамент қабілет пен дарынды анықтамайды", "Меланхоликтің қабілеті әрқашан төмен болады", "Бұл тек флегматиктерге қатысты"], "a": 1, "ex": "Ұлы адамдардың арасында кез келген темпераменттің иесі кездеседі. Темперамент іс-әрекеттің динамикасына әсер етеді, ал қабілетті анықтамайды."}, {"q": "Мадина күлкілі оқиғаға бірден күліп жібереді, бірақ көңілі тез басылады. Ал Әлия ұзақ уақыт әсерленбейді, бірақ бір нәрсеге ренжісе, оны апталап ұмытпайды. Бұл айырма темпераменттің қай құрамдас бөлігіне жатады?", "o": ["Эмоциялылыққа", "Белсенділікке", "Қабілетке", "Мінезге"], "a": 0, "ex": "Эмоциялылық сезімнің қалай туып, қанша уақыт сақталатынын сипаттайды. Мадинаның сезімі тез туып, тез өтеді, Әлияның сезімі баяу туады, бірақ күшті."}, {"q": "Топтағы 20 студент темперамент тестін тапсырды. Нәтижесінде олардың тек бесеуі төрт классикалық типтің біріне толық сай келді. Бұл нәтижені қалай бағалаймыз?", "o": ["Тест қате жасалған, өйткені әр адам бір типке жатуы керек", "Студенттердің темпераменті әлі қалыптаспаған", "Бұл тек осы топқа тән ерекше жағдай", "Қалыпты нәтиже: таза типтер сирек, көпшілікте темперамент аралас"], "a": 3, "ex": "Зерттеулерге қарағанда, классикалық типке толық сай келетіндер адамдардың төрттен бір бөлігінен аспайды, жартысының темпераменті аралас."}, {"q": "Ата-ана: «Баламыздың темпераменті нашар, оны тәрбиемен өзгертеміз» дейді. Психологтың ең орынды жауабы қандай?", "o": ["Темпераментті тек дәрімен өзгертуге болады", "Жақсы не жаман темперамент жоқ, оны ескеру керек", "Тәрбие кез келген баланы сангвиник етеді", "Темперамент он сегіз жасқа дейін толық өзгереді"], "a": 1, "ex": "Әр темпераменттің құнды және жағымсыз қырлары бар. Темпераментті өзгертуге тырысқаннан гөрі, оның ерекшелігін ескеріп, жұмысты ұйымдастырған тиімді."}], "s02": [{"q": "Студент «темперамент» сөзінің шығу тегін түсіндіруі керек. Қай түсіндірме дұрыс?", "o": ["Латынның «тиісті арақатынас» деген сөзінен", "Гректің «мінез» деген сөзінен", "Латынның «жылдамдық» деген сөзінен", "Неміс тіліндегі «күш» деген сөзден"], "a": 0, "ex": "Латынның temperamentum сөзі «бөліктердің дұрыс арақатынасы» дегенді білдіреді. Бұл сөз төрт дене шырынының арақатынасы туралы көне ілімнен қалды."}, {"q": "Көне дәрігердің пікірінше, науқастың денесінде қара өт басым. Ол бұл адамды қандай темпераментке жатқызар еді?", "o": ["Холерикке", "Сангвиникке", "Меланхоликке", "Флегматикке"], "a": 2, "ex": "Гректің melaina chole — «қара өт» деген сөзінен меланхолик шыққан. Сары өт (chole) — холерик."}, {"q": "Бір оқулықта төрт типтің атауын Гален берген делінсе, екіншісінде — Гиппократ. Студент емтиханда қалай жауап бергені дұрыс?", "o": ["Атауларды да, сипаттаманы да Гиппократ берді", "Гален негізін салды, Гиппократ жалғастырды", "Атауларды Кант берді", "Гиппократ негізін салды, Гален жүйеледі"], "a": 3, "ex": "Гиппократ темпераментті төрт шырынның арақатынасымен түсіндірді, Гален бір шырынның басымдығымен байланыстырып, төрт типті жүйелеп сипаттады."}, {"q": "Оқытушы: «Гуморалдық ілімнен бүгінгі психологияда не қалды?» деп сұрады. Дұрыс жауабы қайсы?", "o": ["Ештеңе қалған жоқ, ілім толық ұмытылды", "Төрт типке бөлу және типтердің атаулары қалды", "Темпераментті қан анализімен анықтау әдісі қалды", "Дене шырындары темпераментті анықтайды деген қағида толық расталды"], "a": 1, "ex": "Шырындар темпераментті анықтайды деген түсінік ескірді. Бірақ төрт тип пен олардың атаулары бүгінге дейін қолданылады."}, {"q": "Гален сипаттамасындағы сангвиник «көп уәде береді, бірақ бәрін орындай бермейді». Қазіргі психология бұл белгіні қалай бағалайды?", "o": ["Бұл — мінездің белгісі", "Бұл — темпераменттің негізгі белгісі", "Бұл — жүйке жүйесінің әлсіздігі", "Бұл — интроверсияның белгісі"], "a": 0, "ex": "Ерте заманда темперамент пен мінез ажыратылмаған, сондықтан типтердің сипаттамасына мінез белгілері де кірді."}], "s03": [{"q": "Кречмердің теориясы бойынша, бойшаң, арық, иығы тар адам тұйық, көзқарасын өзгерте бермейтін, ортаға қиын бейімделетін болуы керек. Бұл қандай тип?", "o": ["Пикник — циклотимик", "Атлетик — иксотимик", "Диспластик — циклотимик", "Лептосоматик — шизотимик"], "a": 3, "ex": "Кречмер лептосоматик (астеник) дене бітімін шизотимдік темпераментпен байланыстырды."}, {"q": "Толық денелі, бойы орташа, мойны қысқа әйел адамдармен оңай араласады, көңіл-күйі қуаныш пен мұңның арасында ауытқып тұрады. Кречмер бойынша бұл кім?", "o": ["Иксотимик", "Циклотимик", "Шизотимик", "Церебротоник"], "a": 1, "ex": "Пикник дене бітімі мен эмоцияның қуаныш пен мұң арасында ауытқуы — циклотимиктің белгілері."}, {"q": "Шелдон бойынша, сымбатты әрі мығым денелі адамда қандай темпераменттің белгілері басым болуы керек?", "o": ["Соматотония: жігерлілік", "Висцеротония: жайлылыққа әуестік", "Церебротония: оңашалыққа бейімділік", "Шизотимия: тұйықтық"], "a": 0, "ex": "Мезоморф (сымбатты әрі мығым дене) соматотониямен байланысты: жігерлі, батыл, тәуекелшіл, үстемдікке ұмтылады."}, {"q": "Студент: «Менің денем арық, сондықтан мен міндетті түрде тұйық болуым керек» дейді. Психолог бұған қалай жауап береді?", "o": ["Иә, дене бітімі мінезді толық анықтайды", "Иә, бірақ тек 30 жастан кейін", "Жоқ: тұйықтық тәрбие мен ортада қалыптасады", "Иә, мұны Павлов дәлелдеген"], "a": 2, "ex": "Конституциялық теориялардың басты кемшілігі — психикалық қасиеттердің қалыптасуындағы әлеуметтік орта мен тәрбиенің маңызын жете бағаламауы."}, {"q": "Шелдон дене типтерін эндоморф, мезоморф, эктоморф деп атады. Бұл атаулар қай ғылымнан алынған?", "o": ["Физиологиядан", "Психиатриядан", "Генетикадан", "Эмбриологиядан"], "a": 3, "ex": "Шелдон эмбриологияның терминдерін алды: эндодерма, мезодерма, эктодерма — ұрықтың үш жапырақшасы."}], "s04": [{"q": "Бала жаңа тапсырманы орындағанда тез жалығып кетеді, бірақ қимылы шапшаң, адамдармен тез тіл табысады. Оның жүйке жүйесінің типі мен темпераменті қандай?", "o": ["Әлсіз тип — меланхолик", "Күшті, теңдей, қозғалмалы — сангвиник", "Күшті, теңдей, инертті — флегматик", "Күшті, теңгерімсіз — холерик"], "a": 1, "ex": "Шапшаңдық, көпшілдік, тез ауысу және тез жалығу — сангвиниктің белгілері. Оның негізі — күшті, теңдей, қозғалмалы жүйке жүйесі."}, {"q": "Жүргізуші бірнеше сағат бойы қатты шуда, ауыр жағдайда жұмыс істеп, шаршағанын сезбейді. Жүйке жүйесінің қандай қасиеті жоғары екенін көрсетеді?", "o": ["Қозу күші", "Инерттілік", "Тежелудің әлсіздігі", "Лабильдік"], "a": 0, "ex": "Қозу күші — жүйке жасушасының жұмысқа қабілеті, ұзақ не күшті қозуға шыдап, тежелуге өтпеуі."}, {"q": "Флегматик пен сангвиниктің жүйке жүйесі неге ұқсас және немен ерекшеленеді?", "o": ["Екеуі де әлсіз, бірақ флегматик теңгерімсіз", "Екеуі де теңгерімсіз, айырмасы — күшінде", "Екеуі де күшті әрі теңдей, айырмасы — қозғалмалылығында", "Олардың жүйке жүйесінде ешқандай ұқсастық жоқ"], "a": 2, "ex": "Флегматик — күшті, теңдей, инертті тип, сангвиник — күшті, теңдей, қозғалмалы тип."}, {"q": "Оқушы ашуланса, ұзақ басылмайды, сабақта ұстамсыз, бірақ жұмысқа құмартып кіріседі. Мұғалімге ең орынды кеңес қайсы?", "o": ["Оны жиі мақтап, қателерін ешқашан айтпау", "Оны бір істен екіншісіне жиі ауыстырып отыру", "Оған жұрттың алдында қатты ескерту жасау", "Ісін жиі тексеріп, дауыс көтермей, әділ бағалау"], "a": 3, "ex": "Бұл — холериктің белгілері. Оның ісін жиі тексерген жөн, бірақ дауыс көтеру, жекіру теріс нәтиже береді."}, {"q": "Психолог: «Адамның мінез-құлқын толығымен жүйке жүйесінің типімен түсіндіруге болады» деді. Бұл пікірге қандай сын айтылады?", "o": ["Мінез-құлықты тек тұқым қуалау анықтайды", "Адамның мінез-құлқы әлеуметтік жағдай мен тәрбиеге де байланысты", "Жүйке жүйесінің типі адам есейген соң толық өзгереді", "Жүйке жүйесінің тек екі қасиеті бар, үшеуі емес"], "a": 1, "ex": "Павловтың адам мінез-құлқын тек физиологиямен түсіндіру ұмтылысы сынға ұшырады: адамның мінез-құлқы әлеуметтік жағдай мен тәрбиеге де тәуелді."}]};window.PART_NAMES={"I": "I бөлім · Темперамент деген не?", "II": "II бөлім · Темперамент типологиялары", "VI": "Қосымша"};</script>
+<script>
+window.SCHEMAS = window.SCHEMAS || {};
+
+</script>
+<script>
+/* Белгіленген суреттер (қажет болса). */
+window.ANNO = {};
+
+</script>
+<script>
+(function(){
+"use strict";
+/* «Темперамент» сайтының интерактив тәжірибелеріне ортақ көмекшілер. Әр демо: D.id = host => {...}; host — <div class="demo" data-demo="id">. */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const D={}; window.DEMOS=D;
+const store={get(k,d){try{const v=localStorage.getItem("temp:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("temp:"+k,JSON.stringify(v))}catch(e){}}};
+function frame(host,title,sub,body){host.innerHTML=`<div class="demo-head"><h4>${title}</h4><small>${sub||"интерактив"}</small></div><div class="demo-body">${body}</div>`;return $(".demo-body",host)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(x,d=1)=>Number(x).toLocaleString("ru-RU",{maximumFractionDigits:d,minimumFractionDigits:0});
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function seg(container,labels,on,cb){container.innerHTML=labels.map((l,i)=>`<button type="button" class="${i===on?"on":""}" data-i="${i}">${l}</button>`).join("");$$("button",container).forEach(b=>b.addEventListener("click",()=>{$$("button",container).forEach(x=>x.classList.toggle("on",x===b));cb(+b.dataset.i)}))}
+const norm=s=>String(s||"").toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-яәғқңөұүһі0-9]+/gi," ").trim();
+/* енгізілген мәтіннен сөздерді табу: жалғау болса да (алманы → алма) таниды */
+function matchWords(text,list){
+  const toks=norm(text).split(/\s+/).filter(Boolean);
+  const hit=list.map(()=>false), extra=[];
+  toks.forEach(t=>{
+    let k=list.findIndex((w,i)=>!hit[i]&&(t===norm(w)||(t.startsWith(norm(w))&&t.length-norm(w).length<=4)||(norm(w).length>4&&norm(w).startsWith(t)&&norm(w).length-t.length<=1)));
+    if(k>=0)hit[k]=true; else if(t.length>1)extra.push(t);
+  });
+  return {hit,extra};
+}
+function bars(rows,{max=100,unit="%",cls=""}={}){
+  return `<div class="bars">${rows.map(r=>`<div class="bar-row"><span>${r.l}</span><div class="track"><i class="fill ${r.c||cls}" data-w="${Math.max(0,Math.min(100,r.v/max*100))}"></i><span class="val">${r.t!=null?r.t:fmt(r.v)+unit}</span></div></div>`).join("")}</div>`;
+}
+function growBars(root){requestAnimationFrame(()=>requestAnimationFrame(()=>$$(".fill",root).forEach(f=>f.style.width=f.dataset.w+"%")))}
+/* сөздерді бір-бірлеп көрсету */
+function flashWords(box,words,ms,done,{prefix=""}={}){
+  let i=0; box.innerHTML="";
+  const step=()=>{ if(i>=words.length){box.innerHTML='<p class="small">Дайын. Енді төменде жазыңыз.</p>';done();return}
+    box.innerHTML=`<div><div class="timer">${prefix}${i+1} / ${words.length}</div><div class="big-word">${esc(words[i])}</div></div>`; i++; t=setTimeout(step,ms)};
+  let t=setTimeout(step,300);
+  return ()=>clearTimeout(t);
+}
+function svgEl(tag,attrs){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
+/* сызықтық график: series=[{name,color,pts:[[xIndex,y],...],dash}], xs=белгілер */
+function lineChart(host,{xs,series,ymax=100,ymin=0,yl="%",h=260,note=""}){
+  const W=640,H=h,L=46,R=16,T=14,B=40;
+  const X=i=>L+(W-L-R)*(xs.length===1?0:i/(xs.length-1)), Y=v=>T+(H-T-B)*(1-(v-ymin)/(ymax-ymin));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="График">`;
+  for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4;s+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="lbl" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v,0)}${k===4?yl:""}</text>`}
+  xs.forEach((x,i)=>{s+=`<text class="lbl" x="${X(i)}" y="${H-B+18}" text-anchor="middle">${x}</text>`});
+  s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(ymin)}" y2="${Y(ymin)}"/><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${Y(ymin)}"/>`;
+  series.forEach((se,si)=>{const d=se.pts.map((p,k)=>(k?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("");
+    s+=`<path class="ln" d="${d}" stroke="${se.color}" ${se.dash?'stroke-dasharray="6 5"':""}/>`;
+    se.pts.forEach((p,k)=>{s+=`<circle class="pt" data-s="${si}" data-k="${k}" cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="${se.color}" stroke="var(--sheet)" stroke-width="2" tabindex="0"><title>${se.name}: ${xs[p[0]]} — ${fmt(p[1])}${yl}</title></circle>`})});
+  s+=`</svg>`;
+  host.innerHTML=`<div class="chart">${s}</div><div class="legend-row">${series.map(se=>`<span><i style="background:${se.color}"></i>${se.name}</span>`).join("")}</div>${note?`<p class="small" style="margin:0">${note}</p>`:""}<div class="demo-out pt-out">Нүктені басыңыз — нақты мәні осында шығады.</div>`;
+  const out=$(".pt-out",host);
+  $$(".pt",host).forEach(c=>{const f=()=>{const se=series[+c.dataset.s],p=se.pts[+c.dataset.k];out.innerHTML=`<b>${se.name}</b>: ${xs[p[0]]} — <b>${fmt(p[1])}${yl}</b>${se.notes&&se.notes[+c.dataset.k]?" · "+se.notes[+c.dataset.k]:""}`};c.addEventListener("click",f);c.addEventListener("keydown",e=>{if(e.key==="Enter")f()})});
+}
+const C1="var(--accent)",C2="var(--signal)",C3="var(--ok)";
+
+
+
+/* ——— Демоларға ортақ көмекшілер ——— */
+/* Таймерлер мен анимациялар: демо беттен жойылса немесе тарау жасырылса, бәрі тоқтайды. */
+function life(host){
+  const T=new Set(), I=new Set(), R=new Set(), kills=[];
+  const alive=()=>host.isConnected&&!host.closest("[hidden]");
+  const L={
+    alive,
+    to(fn,ms){const id=setTimeout(()=>{T.delete(id);if(!alive()){L.kill();return}fn()},ms);T.add(id);return id},
+    every(fn,ms){const id=setInterval(()=>{if(!alive()){L.kill();return}fn()},ms);I.add(id);return id},
+    raf(fn){const id=requestAnimationFrame(t=>{R.delete(id);if(!alive()){L.kill();return}fn(t)});R.add(id);return id},
+    clear(){T.forEach(clearTimeout);I.forEach(clearInterval);R.forEach(cancelAnimationFrame);T.clear();I.clear();R.clear()},
+    busy(){return T.size+I.size+R.size>0},
+    onKill(f){kills.push(f)},
+    kill(){const was=L.busy();L.clear();if(was)kills.forEach(f=>{try{f()}catch(e){}})}
+  };
+  return L;
+}
+const RESET='<button class="btn ghost zy-reset" type="button">Қайта бастау</button>';
+const now=()=>(window.performance&&performance.now)?performance.now():Date.now();
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const sec=ms=>fmt(ms/1000,1)+" с";
+const STOPPED="Сіз басқа тарауға өткендіктен, тәжірибе тоқтады. Жалғастыру үшін «Қайта бастау» батырмасын басыңыз.";
+
+/* Сәйкестендіру ойыны: алдымен сол жақтағы ұғымды, сосын оған сәйкес сипаттаманы басасыз. */
+function matchGame(host,{title,sub,intro,left,right,done}){
+  const b=frame(host,title,sub,`<p class="small zy-m0">${intro}</p>
+    <div class="zy-match"><div><p class="zy-cap">Ұғымдар</p><div class="zy-col zy-L"></div></div><div><p class="zy-cap">Сипаттамалар</p><div class="zy-col zy-R"></div></div></div>
+    <div class="demo-out" aria-live="polite">Сол жақтан ұғымды таңдаңыз.</div><div class="demo-row">${RESET}</div>`);
+  const Lb=$(".zy-L",b), Rb=$(".zy-R",b), out=$(".demo-out",b);
+  let sel=null, errs=0, ok=0;
+  const draw=()=>{
+    sel=null; errs=0; ok=0;
+    Lb.innerHTML=shuffle(left).map(x=>`<button type="button" class="zy-opt" data-id="${x.id}">${x.t}</button>`).join("");
+    Rb.innerHTML=shuffle(right).map(x=>`<button type="button" class="zy-opt" data-id="${x.id}">${x.t}</button>`).join("");
+    out.innerHTML="Сол жақтан ұғымды таңдаңыз.";
+    $$(".zy-opt",Lb).forEach(x=>x.addEventListener("click",()=>{if(x.disabled)return;sel=x;$$(".zy-opt",Lb).forEach(y=>y.classList.toggle("on",y===x));out.innerHTML=`Таңдалғаны: <b>${x.textContent}</b>. Енді оған сай сипаттаманы басыңыз.`}));
+    $$(".zy-opt",Rb).forEach(x=>x.addEventListener("click",()=>{
+      if(x.disabled)return;
+      if(!sel){out.innerHTML="Алдымен сол жақтан ұғымды таңдаңыз.";return}
+      if(x.dataset.id===sel.dataset.id){
+        ok++; [sel,x].forEach(y=>{y.disabled=true;y.classList.remove("on");y.classList.add("right")});
+        const it=left.find(y=>y.id===sel.dataset.id);
+        out.innerHTML=`<b>Дұрыс.</b> ${it.ex||""}`; sel=null;
+        if(ok===left.length)out.innerHTML+=`<br><br>${done?done(errs):""} Қате жауаптар саны: <b>${errs}</b>.`;
+      }else{
+        errs++; x.classList.add("wrong"); setTimeout(()=>x.classList.remove("wrong"),700);
+        out.innerHTML=`Бұл сипаттама «${sel.textContent}» дегенге сай келмейді. Басқасын байқап көріңіз.`;
+      }
+    }));
+  };
+  $(".zy-reset",b).addEventListener("click",draw); draw();
+}
+
+/* Сұрыптау ойыны: жағдаяттар бір-бірлеп шығады, санатты басып таңдайсыз. */
+function sortGame(host,{title,sub,intro,cats,items,done,unit="жағдаят",unitAbl="жағдаяттан"}){
+  const b=frame(host,title,sub,`<p class="small zy-m0">${intro}</p><div class="zy-card"></div><div class="zy-sum"></div><div class="demo-row">${RESET}</div>`);
+  const card=$(".zy-card",b), sum=$(".zy-sum",b);
+  let order=[], i=0, right=0, per=[];
+  const start=()=>{order=shuffle(items);i=0;right=0;per=cats.map(()=>({n:0,ok:0}));sum.innerHTML="";ask()};
+  const ask=()=>{
+    if(i>=order.length)return fin();
+    const it=order[i];
+    card.innerHTML=`<p class="zy-cap">${i+1} / ${order.length}</p><p class="zy-q">${it.t}</p><div class="zy-cats">${cats.map((c,k)=>`<button type="button" class="zy-opt" data-k="${k}">${c.t}</button>`).join("")}</div><div class="demo-out zy-ex" hidden></div>`;
+    $$(".zy-cats .zy-opt",card).forEach(x=>x.addEventListener("click",()=>{
+      const k=+x.dataset.k, ok=k===it.c; if(ok)right++; per[it.c].n++; if(ok)per[it.c].ok++;
+      $$(".zy-cats .zy-opt",card).forEach(y=>{y.disabled=true;if(+y.dataset.k===it.c)y.classList.add("right")}); if(!ok)x.classList.add("wrong");
+      const ex=$(".zy-ex",card); ex.hidden=false;
+      ex.innerHTML=(ok?"<b>Дұрыс.</b> ":`<b>Дұрыс жауап: ${cats[it.c].t}.</b> `)+(it.ex||"")+`<div class="demo-row zy-mt"><button type="button" class="btn zy-next">${i+1<order.length?"Келесі "+unit:"Нәтижені көру"}</button></div>`;
+      $(".zy-next",ex).addEventListener("click",()=>{i++;ask()});
+    }));
+  };
+  const fin=()=>{
+    card.innerHTML=`<p class="zy-q">Нәтиже: ${order.length} ${unitAbl} <b>${right}</b> дұрыс жауап.</p>`;
+    sum.innerHTML=bars(cats.map((c,k)=>({l:c.t,v:per[k].n?per[k].ok/per[k].n*100:0,t:`${per[k].ok} / ${per[k].n}`,c:k%2?"alt":""})))+(done?`<div class="demo-out">${done(right,order.length)}</div>`:"");
+    growBars(sum);
+  };
+  $(".zy-reset",b).addEventListener("click",start); start();
+}
+
+/* SVG ішіндегі нүктені жол бойымен жылжыту */
+function moveAlong(L,dot,path,ms,done){
+  const len=path.getTotalLength(); let t0=null;
+  dot.setAttribute("opacity","1");
+  const step=t=>{if(t0==null)t0=t;const k=Math.min(1,(t-t0)/ms);const p=path.getPointAtLength(len*k);dot.setAttribute("cx",p.x);dot.setAttribute("cy",p.y);
+    if(k<1)L.raf(step);else{dot.setAttribute("opacity","0");done&&done()}};
+  L.raf(step);
+}
+
+/* ===================== I бөлім ===================== */
+
+
+/* ===================== s01 · Темперамент және оның типтері ===================== */
+{
+D.s01_types=host=>sortGame(host,{
+  title:"Бұл қай темперамент?",sub:"1-тарау · сұрыптау",
+  intro:"Әр сипаттаманы оқып, ол темпераменттің қай типіне көбірек сай келетінін таңдаңыз.",
+  cats:[{t:"Сангвиник"},{t:"Холерик"},{t:"Флегматик"},{t:"Меланхолик"}],
+  items:[
+    {t:"Ерлан жатақханаға көшкен күні-ақ бүкіл қабаттағылармен танысып шықты. Жаңа үйірмеге де бірден жазылды, бірақ бір айдан соң оны тастап, басқасына ауысты.",c:0,ex:"Жаңа ортаға тез бейімделу, көпшілдік, қызығудың тез ауысуы — сангвиниктің белгілері."},
+    {t:"Дана топтастарына бірінші болып сөз қатпайды. Оқытушы оған жұрттың көзінше ескерту жасағанда, ол кешке дейін көңілсіз жүрді.",c:3,ex:"Жоғары сезімталдық, өкпешілдік, тұйықтық — меланхоликтің белгілері."},
+    {t:"Бекзат кезекте тұрғанда шыдамы таусылып, біреу алдына түсіп кеткенде, дауыстап ұрсысып қалды. Бес минуттан кейін ашуы басылмай, әлі де тұтанып жүрді.",c:1,ex:"Қызбалық, ұстамсыздық, тез қозып, баяу басылу — холериктің белгілері."},
+    {t:"Аружанның тобы жобаны тапсыруға кешігіп жатқанда бәрі әбігерге түсті. Аружан ғана бұрынғы қарқынымен, асықпай, қатесіз жұмысын жалғастыра берді.",c:2,ex:"Сабырлылық, асықпау, бірқалыпты жұмыс — флегматиктің белгілері."},
+    {t:"Әділет әзілге бірден қосылып, қарқылдап күледі, бірақ ренжісе де тез ұмытады. Ойын жүзінен оқуға болады.",c:0,ex:"Сезімнің тез тууы, бірақ терең болмауы, мимиканың мәнерлілігі — сангвиник."},
+    {t:"Мейіржан жаңа жұмыс кестесіне екі апта бойы үйрене алмады. Бірақ үйреніп алған соң, оны ешқашан бұзбайды, жұмыстан шаршағанын да байқатпайды.",c:2,ex:"Жаңа жағдайға баяу бейімделу, әдетін өзгертудің қиындығы, төзімділік — флегматик."},
+    {t:"Айгерім бір пікірталасқа құмарта кіріседі, даусы қатты, қолын сермеп сөйлейді. Ісін аяғына дейін табанды жеткізеді, бірақ оны басқа іске ауыстыру қиын.",c:1,ex:"Күшті сезім, белсенділік, табандылық, зейінді ауыстырудың қиындығы — холерик."},
+    {t:"Нұрлан аз ғана қиындыққа тап болса, «менен түк шықпайды» деп қолын сілтейді. Дауысы ақырын, тез шаршайды.",c:3,ex:"Өзіне сенімсіздік, жігердің аздығы, тез шаршау — меланхолик."}
+  ],
+  done:(r,n)=>r===n?"Барлығы дұрыс. Бірақ өмірде таза типтер сирек кездесетінін ұмытпаңыз.":"Ескерту: өмірде адамдардың көпшілігінің темпераменті аралас, мұндағы жағдаяттар әдейі бір типтің белгісін айқын көрсету үшін құрастырылған."
+});
+}
+
+/* ===================== s02 · Гуморалдық типология ===================== */
+{
+D.s02_humors=host=>matchGame(host,{
+  title:"Шырын мен тип",sub:"2-тарау · сәйкестендіру",
+  intro:"Сол жақтағы дене шырынын таңдап, оң жақтан оған сай темперамент типін басыңыз.",
+  left:[
+    {id:"a",t:"Қан",ex:"Лат. sanguis — қан. Қан басым адам — сангвиник."},
+    {id:"b",t:"Шырыш",ex:"Гр. phlegma — шырыш. Шырыш басым адам — флегматик."},
+    {id:"c",t:"Сары өт",ex:"Гр. chole — өт. Сары өт басым адам — холерик."},
+    {id:"d",t:"Қара өт (запыран)",ex:"Гр. melaina chole — қара өт. Қара өт басым адам — меланхолик."}
+  ],
+  right:[{id:"a",t:"Сангвиник"},{id:"b",t:"Флегматик"},{id:"c",t:"Холерик"},{id:"d",t:"Меланхолик"}],
+  done:e=>e===0?"Қатесіз!":"Атаулардың түбірін есте сақтаңыз: сөздің түбірі шырынның атын білдіреді."
+});
+}
+
+/* ===================== s03 · Конституциялық типология ===================== */
+{
+D.s03_kretschmer=host=>matchGame(host,{
+  title:"Кречмер: дене бітімі мен темперамент",sub:"3-тарау · сәйкестендіру",
+  intro:"Сол жақтан дене бітімінің сипаттамасын таңдап, оң жақтан Кречмер оған сәйкестендірген темпераментті басыңыз.",
+  left:[
+    {id:"a",t:"Бойшаң, нәзік, иығы тар, қол-аяғы ұзын әрі арық",ex:"Бұл — лептосоматик (астеник). Кречмер бойынша, оның темпераменті — шизотимик: тұйық, қыңыр, ортаға қиын бейімделеді."},
+    {id:"b",t:"Бұлшықеті дамыған, иығы кең, жамбасы тар",ex:"Бұл — атлетик. Темпераменті — иксотимик: сабырлы, тез әсерленбейді, ым-ишарасы ұстамды."},
+    {id:"c",t:"Толық, бойы аласа, басы домалақ, мойны қысқа",ex:"Бұл — пикник. Темпераменті — циклотимик: эмоциясы қуаныш пен мұңның арасында ауытқиды, адамдармен оңай араласады."}
+  ],
+  right:[{id:"a",t:"Шизотимик"},{id:"b",t:"Иксотимик"},{id:"c",t:"Циклотимик"}],
+  done:e=>e===0?"Қатесіз! Төртінші тип — диспластикке Кречмер жеке темперамент берген жоқ.":"Есте сақтаңыз: шизотимик — лептосоматик, иксотимик — атлетик, циклотимик — пикник."
+});
+D.s03_sheldon=host=>sortGame(host,{
+  title:"Шелдон: висцеро-, сомато- немесе церебротония?",sub:"3-тарау · сұрыптау",
+  intro:"Әр белгіні Шелдон темпераменттің қай типіне жатқызғанын таңдаңыз.",
+  cats:[{t:"Висцеротония"},{t:"Соматотония"},{t:"Церебротония"}],
+  items:[
+    {t:"Жайлылықты, тәтті тамақты және көпшілік отырысты жақсы көреді",c:0,ex:"Жайлылық пен тамаққа әуестік, көпшілдік — висцеротоник (эндоморф)."},
+    {t:"Үстемдік етуге, тәуекелге бейім, батыл",c:1,ex:"Үстемдікке ұмтылу мен тәуекелшілдік — соматотоник (мезоморф)."},
+    {t:"Оңашалықты ұнатады, сезімін жасырады",c:2,ex:"Оңашалыққа бейімділік, сезімін жасыру — церебротоник (эктоморф)."},
+    {t:"Қиын сәтте адамдарға жүгінеді",c:0,ex:"Қиын сәтте адамдарға мұқтаж болу — висцеротоник."},
+    {t:"Қиын сәтте әрекетке ұмтылады, даусы қатты",c:1,ex:"Әрекетке ұмтылу, дауыстың қаттылығы — соматотоник."},
+    {t:"Ауырсынуға тым сезімтал, ұйқысы нашар",c:2,ex:"Ауырсынуға сезімталдық пен нашар ұйқы — церебротоник."},
+    {t:"Реакциясы баяу, эмоциясы бірқалыпты, ұйқысы жақсы",c:0,ex:"Баяу реакция, эмоциялық бірқалыптылық, жақсы ұйқы — висцеротоник."},
+    {t:"Қимылды жақсы көреді, ауырсынуға шыдамды",c:1,ex:"Қимылға деген қажеттілік, ауырсынуға төзімділік — соматотоник."}
+  ]
+});
+}
+
+/* ===================== s04 · Павловтың ЖЖЖ типтері ===================== */
+{
+/* s04_builder: жүйке жүйесінің қасиеттерін таңдап, типті шығару */
+D.s04_builder=host=>{
+  const b=frame(host,"Жүйке жүйесінің типін құрастыру","4-тарау · интерактив",`
+    <p class="small zy-m0">Қасиеттерді ретімен таңдаңыз. Павловтың классификациясы бойынша қандай тип шығатынын көресіз.</p>
+    <p class="zy-cap zy-mt">1. Жүйке процестерінің күші</p><div class="seg t4-s"></div>
+    <div class="t4-b" hidden><p class="zy-cap zy-mt">2. Қозу мен тежелудің тепе-теңдігі</p><div class="seg t4-bal"></div></div>
+    <div class="t4-m" hidden><p class="zy-cap zy-mt">3. Жүйке процестерінің қозғалмалылығы</p><div class="seg t4-mob"></div></div>
+    <div class="demo-out" aria-live="polite">Алдымен жүйке процестерінің күшін таңдаңыз.</div>`);
+  const out=$(".demo-out",b), B=$(".t4-b",b), M=$(".t4-m",b);
+  const T={
+    mel:["Меланхолик","Әлсіз тип","Жүйке жүйесі күшті не ұзақ қозуға шыдамайды. Адам өте сезімтал, тез шаршайды, кішкене қиындықтан шегінеді. Есесіне, әлсіз әсерді жақсы сезеді."],
+    chol:["Холерик","Күшті, теңгерімсіз (қозуы басым) тип","Жүйке жүйесі төзімді, бірақ қозу тежелуден басым. Адам жігерлі, белсенді, бірақ ұстамсыз, қызба: тез қозып, баяу басылады."],
+    sang:["Сангвиник","Күшті, теңдей, қозғалмалы тип","Жүйке жүйесі төзімді, қозу мен тежелу теңдей, бірінен екіншісіне тез ауысады. Адам ширақ, жаңа жағдайға тез бейімделеді, бір істен екіншісіне оңай ауысады."],
+    phl:["Флегматик","Күшті, теңдей, инертті тип","Жүйке жүйесі төзімді, қозу мен тежелу теңдей, бірақ бірінен екіншісіне баяу ауысады. Адам сабырлы, шыдамды, бірақ жаңа жағдайға баяу бейімделеді."]
+  };
+  const show=k=>{const t=T[k];out.innerHTML=`<b style="font-size:1.15em">${t[0]}</b><br><span class="small">${t[1]}</span><br>${t[2]}`};
+  seg($(".t4-s",b),["Күшті","Әлсіз"],-1,i=>{
+    if(i===1){B.hidden=true;M.hidden=true;show("mel");return}
+    B.hidden=false;M.hidden=true;out.innerHTML="Енді тепе-теңдікті таңдаңыз.";
+    seg($(".t4-bal",b),["Теңдей","Теңгерімсіз (қозу басым)"],-1,j=>{
+      if(j===1){M.hidden=true;show("chol");return}
+      M.hidden=false;out.innerHTML="Енді қозғалмалылықты таңдаңыз.";
+      seg($(".t4-mob",b),["Қозғалмалы","Инертті"],-1,k=>show(k?"phl":"sang"));
+    });
+  });
+};
+}
+
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const store={get(k,d){try{const v=localStorage.getItem("temp:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("temp:"+k,JSON.stringify(v))}catch(e){}}};
+window.SP={$,$$,store};
+const el=(tag,attrs={},html)=>{const e=document.createElement(tag);for(const k in attrs){if(k==="class")e.className=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}if(html!=null)e.innerHTML=html;return e};
+SP.el=el;
+
+/* ——— chapters ——— */
+const chapters=$$("main > section.ch, main > section.home");
+const byId={}; chapters.forEach(c=>byId[c.id]=c);
+const order=chapters.map(c=>c.id);
+const PART_NAMES=window.PART_NAMES||{};
+const num=id=>parseInt(id.slice(1),10);
+const titleOf=c=>c.dataset.title||($("h2",c)||{}).textContent||"";
+
+/* rail */
+const rail=$("#rail");
+(function buildRail(){
+  if(rail.querySelector("a"))return; /* build.py алдын ала жазып қойған */
+  let part=null, ol=null;
+  const home=el("a",{href:"#s00"},'<span class="n">⌂</span><span>Басты бет</span><span class="seen"></span>');
+  const ol0=el("ol"); const li0=el("li"); li0.appendChild(home); ol0.appendChild(li0); rail.appendChild(ol0);
+  chapters.forEach(c=>{
+    if(c.id==="s00")return;
+    const p=c.dataset.part||"VI";
+    if(p!==part){part=p;rail.appendChild(el("h2",{},PART_NAMES[p]||p));ol=el("ol");rail.appendChild(ol)}
+    const li=el("li"); const n=num(c.id);
+    li.appendChild(el("a",{href:"#"+c.id},`<span class="n">${String(n).padStart(2,"0")}</span><span>${titleOf(c)}</span><span class="seen"></span>`));
+    ol.appendChild(li);
+  });
+})();
+const seen=new Set(store.get("seen",[]));
+function markRail(id){
+  $$("a",rail).forEach(a=>{const t=a.getAttribute("href").slice(1);a.toggleAttribute("aria-current",t===id);if(t===id)a.setAttribute("aria-current","page");a.classList.toggle("seen",seen.has(t)&&t!=="s00")});
+}
+
+/* chapter decorations: number, local toc, pager */
+chapters.forEach((c,i)=>{
+  if(c.classList.contains("ch")){
+    const h=$(".ch-head h2",c);
+    if(h&&!$(".num",h)&&c.dataset.part!=="VI") h.insertAdjacentHTML("afterbegin",`<span class="num">${String(num(c.id)).padStart(2,"0")}-тарау</span>`);
+    const toc=$(".toc-local",c); const hs=$$(":scope > h3",c);
+    if(toc&&hs.length>2){toc.innerHTML='<details><summary>Тарау жоспары · '+hs.length+' бөлім</summary><ol>'+hs.map((h,k)=>{if(!h.id)h.id=c.id+"-h"+k;return `<li><a href="#${h.id}">${h.textContent}</a></li>`}).join("")+'</ol></details>'}
+    hs.forEach((h,k)=>{if(!h.id)h.id=c.id+"-h"+k});
+  }
+  const prev=chapters[i-1], next=chapters[i+1];
+  if(c.id!=="s00"){
+    const pg=el("nav",{class:"pager","aria-label":"Тараулар бойынша өту"});
+    if(prev) pg.appendChild(el("a",{href:"#"+prev.id,class:"prev"},`<small>← Алдыңғы</small>${prev.id==="s00"?"Басты бет":String(num(prev.id)).padStart(2,"0")+". "+titleOf(prev)}`));
+    if(next) pg.appendChild(el("a",{href:"#"+next.id,class:"next"},`<small>Әңгіменің жалғасы →</small>${String(num(next.id)).padStart(2,"0")}. ${titleOf(next)}`));
+    c.appendChild(pg);
+  }
+});
+
+/* xref labels: give each xref a title */
+$$("a.xref").forEach(a=>{const t=(a.getAttribute("href")||"").slice(1).split("-")[0];if(byId[t]&&!a.title)a.title=titleOf(byId[t])});
+
+/* routing */
+let current=null;
+function chapterFor(target){
+  if(!target)return "s00";
+  if(byId[target])return target;
+  const node=document.getElementById(target);
+  if(node){const c=node.closest("section.ch, section.home");if(c)return c.id}
+  return "s00";
+}
+function show(hash,{scroll=true}={}){
+  const target=decodeURIComponent((hash||"").replace(/^#/,""));
+  const id=chapterFor(target);
+  if(id!==current){
+    chapters.forEach(c=>{c.hidden=c.id!==id});
+    current=id; activate(byId[id]);
+    if(id!=="s00"){seen.add(id);store.set("seen",[...seen])}
+    store.set("last",id);
+    document.title=(id==="s00"?"":titleOf(byId[id])+" · ")+"Темперамент";
+  }
+  markRail(id);
+  document.body.classList.remove("rail-open"); const sc=document.getElementById("scrim"); if(sc)sc.hidden=true;
+  const mb=document.getElementById("menuBtn"); if(mb)mb.setAttribute("aria-expanded","false");
+  if(scroll){
+    const node=target&&target!==id?document.getElementById(target):null;
+    if(node){requestAnimationFrame(()=>node.scrollIntoView(true))}
+    else window.scrollTo(0,0);
+  }
+  progress();
+}
+window.addEventListener("hashchange",()=>show(location.hash));
+/* Ішкі сілтемелерді тікелей өңдеу: телефонда және iframe ішінде hashchange әрдайым шықпайды,
+   ал бір сілтемені қайта басқанда мүлде шықпайды. Сондықтан әр басуды өзіміз басқарамыз. */
+function go(hash){
+  try{ if(location.hash!==hash) history.pushState(null,"",hash); }catch(e){ try{location.hash=hash}catch(_){} }
+  show(hash);
+}
+SP.go=go;
+document.addEventListener("click",e=>{
+  if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a)return;
+  const h=a.getAttribute("href"); if(!h||h==="#")return;
+  e.preventDefault(); go(h);
+});
+window.addEventListener("popstate",()=>show(location.hash||"#s00"));
+
+/* жоғарғы панельдің нақты биіктігі: мобильді мәзір мен якорьлер одан төмен тұрады */
+const topbarEl=document.querySelector(".topbar");
+function syncTop(){if(!topbarEl)return;const h=Math.round(topbarEl.getBoundingClientRect().height);document.documentElement.style.setProperty("--top-h",h+"px")}
+syncTop(); window.addEventListener("resize",syncTop); if(window.ResizeObserver)new ResizeObserver(syncTop).observe(topbarEl);
+
+/* lazy activation of widgets per chapter */
+const activated=new Set();
+function activate(c){
+  if(!c||activated.has(c.id))return; activated.add(c.id);
+  $$(".schema[data-schema]",c).forEach(renderSchema);
+  $$(".anno[data-anno]",c).forEach(renderAnno);
+  $$(".demo[data-demo]",c).forEach(d=>{const f=(window.DEMOS||{})[d.dataset.demo];if(f){try{f(d)}catch(e){console.error(d.dataset.demo,e);d.innerHTML='<div class="demo-head"><h4>Демо жүктелмеді</h4></div>'}}});
+  if(c.id==="s05")renderGlossary(c);
+  if(c.classList.contains("ch")&&c.id!=="s05")renderCases(c);
+}
+
+/* reading progress on spectrum bar */
+const bar=$("#spbar");
+function progress(){
+  const h=document.documentElement; const max=h.scrollHeight-h.clientHeight;
+  const p=max>0?Math.min(1,Math.max(0,h.scrollTop/max)):0;
+  bar&&bar.style.setProperty("--p",p.toFixed(3));
+}
+window.addEventListener("scroll",progress,{passive:true});
+
+/* theme toggle */
+const tb=$("#themeBtn");
+function setTheme(t){if(t)document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");store.set("theme",t||null)}
+const savedTheme=store.get("theme",null); if(savedTheme)setTheme(savedTheme);
+tb&&tb.addEventListener("click",()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");setTheme(cur==="dark"?"light":"dark")});
+const menuBtn=$("#menuBtn"), scrim=$("#scrim");
+function setRail(open){document.body.classList.toggle("rail-open",open);menuBtn&&menuBtn.setAttribute("aria-expanded",open?"true":"false");if(scrim)scrim.hidden=!open}
+menuBtn&&menuBtn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();setRail(!document.body.classList.contains("rail-open"))});
+const railClose=$(".rail-close");railClose&&railClose.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();setRail(false)});
+scrim&&scrim.addEventListener("click",()=>setRail(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setRail(false)});
+SP.setRail=setRail;
+
+/* ——— search ——— */
+const sIn=$("#q"), sRes=$("#qres");
+let index=null;
+function norm(s){return (s||"").toLowerCase().replace(/ё/g,"е")}
+function buildIndex(){
+  index=[];
+  chapters.forEach(c=>{
+    if(c.id==="s00")return;
+    const ct=titleOf(c);
+    index.push({id:c.id,label:ct,where:`${String(num(c.id)).padStart(2,"0")}-тарау`,text:norm(ct),kind:0});
+    let curH=null, buf=[];
+    const flush=()=>{if(buf.length)index.push({id:curH?curH.id:c.id,label:curH?curH.textContent:ct,where:`${String(num(c.id)).padStart(2,"0")} · ${ct}`,text:norm(buf.join(" ")),raw:buf.join(" "),kind:2});buf=[]};
+    $$(":scope > *",c).forEach(n=>{
+      if(n.tagName==="H3"){flush();curH=n;index.push({id:n.id,label:n.textContent,where:`${String(num(c.id)).padStart(2,"0")} · ${ct}`,text:norm(n.textContent),kind:1})}
+      else if(!n.matches(".pager,.toc-local,.ch-head,.mini-quiz,.demo,.schema"))buf.push(n.textContent.replace(/\s+/g," "));
+    });
+    flush();
+  });
+  (window.GLOSS||[]).forEach(g=>index.push({id:"gl-"+slug(g.kk),label:g.kk,where:"Глоссарий"+(g.ru?" · "+g.ru:""),text:norm(g.kk+" "+(g.ru||"")+" "+(g.en||"")),kind:0.5}));
+}
+function snippet(raw,q){const i=norm(raw).indexOf(q);if(i<0)return"";const a=Math.max(0,i-50),b=Math.min(raw.length,i+q.length+70);return (a>0?"…":"")+esc(raw.slice(a,i))+"<mark>"+esc(raw.slice(i,i+q.length))+"</mark>"+esc(raw.slice(i+q.length,b))+(b<raw.length?"…":"")}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function doSearch(){
+  const q=norm(sIn.value.trim());
+  if(q.length<2){sRes.hidden=true;return}
+  if(!index)buildIndex();
+  const hits=index.filter(x=>x.text.includes(q)).sort((a,b)=>a.kind-b.kind).slice(0,14);
+  sRes.innerHTML=hits.length?hits.map((h,i)=>`<a href="#${h.id}" class="${i===0?"on":""}"><small>${esc(h.where)}</small>${esc(h.label)}${h.raw?`<div class="small">${snippet(h.raw,q)}</div>`:""}</a>`).join(""):'<div class="empty">Ештеңе табылмады. Басқа сөзбен іздеп көріңіз (мысалы: «агглютинация», «арман», «Выготский»).</div>';
+  sRes.hidden=false;
+}
+if(sIn){
+  sIn.addEventListener("input",doSearch);
+  sIn.addEventListener("focus",doSearch);
+  sIn.addEventListener("keydown",e=>{
+    const items=$$("a",sRes); const i=items.findIndex(a=>a.classList.contains("on"));
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!items.length)return;const j=(i+(e.key==="ArrowDown"?1:-1)+items.length)%items.length;items.forEach(a=>a.classList.remove("on"));items[j].classList.add("on");items[j].scrollIntoView({block:"nearest"})}
+    else if(e.key==="Enter"){const a=items[i]||items[0];if(a){go(a.getAttribute("href"));sRes.hidden=true;sIn.blur()}}
+    else if(e.key==="Escape"){sRes.hidden=true;sIn.blur()}
+  });
+  sRes.addEventListener("click",e=>{if(e.target.closest("a")){sRes.hidden=true}});
+  document.addEventListener("click",e=>{if(!e.target.closest(".search"))sRes.hidden=true});
+  document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){e.preventDefault();sIn.focus()}});
+}
+function slug(s){return norm(s).replace(/[^a-zа-яәғқңөұүһі0-9]+/gi,"-").replace(/^-|-$/g,"")}
+SP.slug=slug;
+
+/* ——— schema renderer ——— */
+function renderSchema(host){
+  const id=host.dataset.schema;
+  const S=(window.SCHEMAS||{})[id]; if(!S){host.hidden=true;return}
+  host.innerHTML=`<div class="sc-head"><h4>${S.title}</h4><small>${S.src} · интерактив схема</small></div><div class="sc-body"></div><p class="sc-hint">Схеманың кез келген блогын басыңыз — төменде оның түсініктемесі ашылады.</p><div class="sc-detail" aria-live="polite"><p class="placeholder">Блокты таңдаңыз.</p></div>`;
+  const body=$(".sc-body",host), det=$(".sc-detail",host);
+  const nodes=[];
+  const mk=(n,extra="")=>{const b=el("button",{class:"node "+(n.cls||"")+" "+extra,type:"button"},n.t);b._n=n;nodes.push(b);return b};
+  const pick=b=>{
+    nodes.forEach(x=>x.classList.toggle("on",x===b));
+    const n=b._n; const parent=b._parent;
+    let html=`<h5>${n.t.replace(/<br>/g," ")}</h5>`+(n.d||(parent&&parent.d?`<p class="small">Бұл — «${parent.t}» тобының бір түрі.</p>`:"<p class='small'>Толық сипаттамасы тарауда берілген.</p>"));
+    if(n.go&&n.go!=="#"+current) html+=`<p class="go"><a href="${n.go}">Толығырақ: ${byId[n.go.slice(1)]?String(num(n.go.slice(1))).padStart(2,"0")+"-тарау, «"+titleOf(byId[n.go.slice(1)])+"»":"тарауда"} →</a></p>`;
+    det.innerHTML=html;
+  };
+  if(S.type==="tree"){
+    const trees=S.trees||[S.tree];
+    trees.forEach(T=>{
+      const wrap=el("div",{class:"tree"}); const ul=el("ul");
+      const walk=(n,parentNode)=>{const li=el("li");if(n.col)li.classList.add("col");const b=mk(n);b._parent=parentNode;li.appendChild(b);if(n.c&&n.c.length){const u=el("ul");n.c.forEach(ch=>u.appendChild(walk(ch,n)));li.appendChild(u)}return li};
+      ul.appendChild(walk(T,null)); wrap.appendChild(ul); body.appendChild(wrap);
+      if(trees.length>1&&T!==trees[trees.length-1])body.appendChild(el("div",{style:"height:26px"}));
+    });
+  }else if(S.type==="hub"){
+    const g=el("div",{class:"hub"}); if(S.areas)g.style.gridTemplateAreas=S.areas;
+    const c=mk(S.center,"root h"); g.appendChild(c);
+    S.items.forEach(it=>{const b=mk(it);b.style.gridArea=it.k;g.appendChild(b)});
+    body.appendChild(g);
+  }else if(S.type==="rows"){
+    const g=el("div",{style:"display:grid;gap:14px;max-width:760px;margin:0 auto"});
+    const r=mk(S.root,"root"); r.style.justifySelf="center"; g.appendChild(r);
+    S.rows.forEach(row=>{
+      const line=el("div",{class:"sc-rowline",style:"display:grid;grid-template-columns:minmax(120px,220px) 28px minmax(0,1fr);gap:8px;align-items:center"});
+      const b=mk(row,"grp"); line.appendChild(b);
+      line.appendChild(el("span",{class:"sc-arrow","aria-hidden":"true",style:"font:600 22px var(--f-ui);color:var(--ink-3);text-align:center"},"→"));
+      const box=el("div",{style:"display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px solid var(--ink);border-radius:10px;background:color-mix(in srgb,var(--paper) 50%,var(--sheet))"});
+      row.c.forEach(ch=>{const cb=mk(ch,"pill");cb._parent=row;box.appendChild(cb)});
+      line.appendChild(box); g.appendChild(line);
+    });
+    body.appendChild(g);
+  }
+  nodes.forEach(b=>b.addEventListener("click",()=>pick(b)));
+  if(nodes[0])pick(nodes[0]);
+}
+SP.renderSchema=renderSchema;SP.shuffle=shuffle;
+
+/* ——— annotated images ——— */
+function renderAnno(host){
+  const A=(window.ANNO||{})[host.dataset.anno]; if(!A){host.hidden=true;return}
+  host.innerHTML=`<div class="anno-stage"><img src="${A.img}" alt="${A.hint}" loading="lazy"></div><div class="anno-info" aria-live="polite"><span class="hint">${A.hint}. Қазақша белгілерді басып, түсініктемесін оқыңыз.</span></div>`;
+  const st=$(".anno-stage",host), info=$(".anno-info",host);
+  A.L.forEach(L=>{
+    const b=el(L.nb||!L.d?"span":"button",{class:"anno-lbl"+(L.nb||!L.d?" nobtn":""),type:"button"},L.t);
+    b.style.top=L.y+"%"; b.style.minHeight=L.h+"%";
+    if(L.a==="r"){b.style.right=(100-L.x-L.w)+"%";b.style.setProperty("--j","flex-end");b.style.textAlign="right"}else b.style.left=L.x+"%";
+    b.style.minWidth=L.w+"%";
+    if(L.blk){b.style.whiteSpace="normal";b.style.width=L.w+"%";b.style.lineHeight="1.2";b.style.alignItems="flex-start";b.style.paddingTop="2px"}
+    if(L.v){b.style.writingMode="vertical-rl";b.style.transform="rotate(180deg)";b.style.justifyContent="center";b.style.minHeight=L.h+"%";b.style.width=L.w+"%";b.style.minWidth="0"}
+    if(!(L.nb||!L.d)) b.addEventListener("click",()=>{$$(".anno-lbl",st).forEach(x=>x.classList.toggle("on",x===b));info.innerHTML=L.d});
+    st.appendChild(b);
+  });
+}
+
+/* ——— glossary ——— */
+function renderGlossary(c){
+  const host=$("#gloss",c); if(!host)return;
+  const K=s=>s.replace(/^[^A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]+/,"");
+  const G=(window.GLOSS||[]).slice().sort((a,b)=>K(a.kk).localeCompare(K(b.kk),"kk"));
+  const letters=[...new Set(G.map(g=>K(g.kk)[0].toUpperCase()))].sort((a,b)=>a.localeCompare(b,"kk"));
+  host.innerHTML=`<div class="gl-tools"><input id="glq" type="search" placeholder="Терминді қазақша, орысша немесе ағылшынша іздеңіз" aria-label="Глоссарийден іздеу"><span class="gl-count"></span></div><div class="letters"><button class="on" data-l="">Бәрі</button>${letters.map(l=>`<button data-l="${l}">${l}</button>`).join("")}</div><dl class="gl-list"></dl>`;
+  $(".letters button",host).style.width="auto"; $(".letters button",host).style.padding="0 10px";
+  const list=$(".gl-list",host), q=$("#glq",host), cnt=$(".gl-count",host); let L="";
+  const draw=()=>{const s=norm(q.value.trim());const f=G.filter(g=>(!L||K(g.kk)[0].toUpperCase()===L)&&(!s||norm(g.kk+" "+(g.ru||"")+" "+(g.en||"")+" "+g.def).includes(s)));
+    cnt.textContent=f.length+" термин";
+    list.innerHTML=f.map(g=>`<div class="gl-item" id="gl-${slug(g.kk)}"><dt>${g.kk}<small>${[g.ru&&"орыс. "+g.ru,g.en&&"ағыл. "+g.en].filter(Boolean).join(" · ")}</small></dt><dd>${g.def}${g.ch&&byId[g.ch]?` <a href="#${g.ch}">${String(num(g.ch)).padStart(2,"0")}-тарау →</a>`:""}</dd></div>`).join("")||'<div class="gl-item"><dd>Сәйкес термин жоқ.</dd></div>'};
+  q.addEventListener("input",draw);
+  $$(".letters button",host).forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;$$(".letters button",host).forEach(x=>x.classList.toggle("on",x===b));draw()}));
+  draw();
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* ——— жағдаяттық есептер ——— */
+function renderCases(c){
+  const qs=(window.CASES||{})[c.id]; if(!qs||!qs.length)return;
+  const box=el("div",{class:"cases demo"});
+  box.innerHTML=`<div class="demo-head"><h4>Жағдаяттық есептер</h4><small>${qs.length} жағдаят · өмірден алынған мысалдар</small></div><div class="demo-body"><p class="small" style="margin:0">Әр жағдаятты оқып, тараудағы қай ұғым немесе заңдылық екенін анықтаңыз. Жауап бергенде түсіндірме ашылады.</p><div class="case-list"></div><div class="case-score small" aria-live="polite"></div></div>`;
+  const list=$(".case-list",box), sc=$(".case-score",box); let done=0, right=0;
+  qs.forEach((q,i)=>{
+    const card=el("div",{class:"case"});
+    const opts=shuffle(q.o.map((t,k)=>({t,k})));
+    card.innerHTML=`<p class="case-n">${i+1}-жағдаят</p><p class="case-q">${q.q}</p><div class="qz-opts">${opts.map((o,n)=>`<button type="button" data-k="${o.k}"><span class="k">${"АӘБВГ"[n]||n+1}</span><span>${o.t}</span></button>`).join("")}</div><div class="qz-ex" hidden></div>`;
+    $$(".qz-opts button",card).forEach(b=>b.addEventListener("click",()=>{
+      const k=+b.dataset.k, ok=k===q.a; done++; if(ok)right++;
+      $$(".qz-opts button",card).forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add("right")});
+      if(!ok)b.classList.add("wrong");
+      const ex=$(".qz-ex",card); ex.hidden=false; ex.innerHTML=(ok?"<b>Дұрыс.</b> ":"<b>Дұрыс жауап басқа.</b> ")+(q.ex||"");
+      sc.textContent=done===qs.length?`Нәтиже: ${qs.length} жағдаяттың ${right}-ін дұрыс анықтадыңыз.`:`Жауап берілді: ${done} / ${qs.length}`;
+    }));
+    list.appendChild(card);
+  });
+  const anchor=$(".bridge",c)||$(".pager",c); c.insertBefore(box,anchor);
+}
+
+/* course map on home */
+(function(){
+  const host=$("#courseMap"); if(!host||host.children.length)return;
+  const groups={};
+  chapters.forEach(c=>{if(c.id==="s00")return;const p=c.dataset.part||"VI";(groups[p]=groups[p]||[]).push(c)});
+  const DESC={};
+  host.innerHTML=Object.keys(groups).map(p=>`<div class="part"><h3><small>${(PART_NAMES[p]||p).split(" · ")[0].toUpperCase()}</small>${(PART_NAMES[p]||p).split(" · ")[1]||""}<span class="small" style="display:block;font-weight:400;margin-top:6px">${DESC[p]||""}</span></h3><ol>${groups[p].map(c=>{const l=$(".lede",c);return `<li><a href="#${c.id}"><span class="n">${String(num(c.id)).padStart(2,"0")}</span><span>${titleOf(c)}</span><em>${l?l.textContent.replace(/\s+/g," ").slice(0,110)+(l.textContent.length>110?"…":""):""}</em></a></li>`}).join("")}</ol></div>`).join("");
+})();
+
+/* initial */
+const startHash=location.hash||"";
+show(startHash||"#s00",{scroll:!!startHash});
+})();
+
+/* ғылыми сілтеме: басқанда толық дереккөз шығады (телефонда да) */
+(function(){
+  let pop=null,cur=null;
+  function close(){if(pop){pop.remove();pop=null}if(cur){cur.classList.remove("on");cur=null}}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest&&e.target.closest(".ref");
+    if(!b){if(pop&&!e.target.closest(".ref-pop"))close();return}
+    e.preventDefault();
+    if(cur===b){close();return}
+    close();cur=b;b.classList.add("on");
+    pop=document.createElement("div");pop.className="ref-pop";pop.setAttribute("role","note");
+    pop.innerHTML="<b>Дереккөз</b>"+b.dataset.t.split("; ").map(x=>x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))).join("<br>")+'<div class="small" style="margin-top:6px"><a href="#s00">Барлық дереккөздер тізімі</a></div>';
+    document.body.appendChild(pop);
+    const r=b.getBoundingClientRect(),w=pop.offsetWidth;
+    let x=r.left+window.scrollX;x=Math.max(16+window.scrollX,Math.min(x,window.scrollX+document.documentElement.clientWidth-w-16));
+    pop.style.left=x+"px";pop.style.top=(r.bottom+window.scrollY+6)+"px";
+  });
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  window.addEventListener("hashchange",close);
+})();
+
+/* схема, сөздік, демо ішіндегі [n, б.] сілтемелерді де түймеге айналдыру */
+(function(){
+  const REFS={"1":"Бабаев (Бап-Баба) С. Б. Жалпы психология (жантану негіздері). Алматы: NURPRESS, 2013","2":"Маклаков А. Г. Общая психология. СПб.: Питер, 2016","3":"Немов Р. С., Романова Е. С. Общая психология. Ч. 2. М.: ВЛАДОС, 2021","4":"Spielman R. M. et al. Psychology 2e. Houston: OpenStax, 2020"};
+  const RE=/\[(\d)(?:,\s*[^\[\];]{1,40})?(?:;\s*\d(?:,\s*[^\[\];]{1,40})?)*\]/g;
+  function fix(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>(!n.parentElement||n.parentElement.closest(".ref,script,style,textarea,input,button,label,select,option,a,summary"))?NodeFilter.FILTER_REJECT:(RE.test(n.nodeValue)?(RE.lastIndex=0,NodeFilter.FILTER_ACCEPT):NodeFilter.FILTER_REJECT)});
+    const list=[];let n;while((n=w.nextNode()))list.push(n);
+    list.forEach(t=>{
+      const s=t.nodeValue,f=document.createDocumentFragment();let last=0;RE.lastIndex=0;let m;
+      while((m=RE.exec(s))){
+        const nums=[...m[0].matchAll(/(?:^\[|;\s*)(\d)/g)].map(x=>x[1]);
+        if(!nums.every(k=>REFS[k]))continue;
+        f.appendChild(document.createTextNode(s.slice(last,m.index)));
+        const b=document.createElement("button");b.type="button";b.className="ref";b.textContent=m[0];
+        b.dataset.t=[...new Set(nums)].map(k=>REFS[k]).join("; ");f.appendChild(b);last=m.index+m[0].length;
+      }
+      if(last){f.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(f,t)}
+    });
+  }
+  const sel=".schema,#gloss,.demo,.cases,.search-res";
+  const mo=new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===1){const h=a.closest&&a.closest(sel);if(h)fix(a);else a.querySelectorAll&&a.querySelectorAll(sel).forEach(fix)}else if(a.nodeType===3&&a.parentElement&&a.parentElement.closest(sel))fix(a.parentElement)}});
+  mo.observe(document.body,{childList:true,subtree:true,characterData:false});
+  document.querySelectorAll(sel).forEach(fix);
+})();
+
+</script>
+</body>
+</html>
